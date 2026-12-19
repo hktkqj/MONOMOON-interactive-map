@@ -958,5 +958,1148 @@ window.MONOMOON_GUIDES = {
   "page/25": {
     "analysis": "当月亮在其他房间时，翻开书页即可获取宝箱。（利用了悬浮石柱的特性）",
     "analysisEn": "When the moon is in another room, turn to this page to reveal the chest. (This uses the floating stone pillars.)"
+  },
+  "point/de3c2d5ec8e5413aacb79d02c5599102": {
+    "name": "送花起始点",
+    "room": [
+      3,
+      7
+    ],
+    "off": [
+      164,
+      198
+    ],
+    "nameEn": "Flower Delivery Start"
+  },
+  "point/24bb9087fbd84921bc41ae9e29b90704": {
+    "name": "送花终点",
+    "room": [
+      6,
+      8
+    ],
+    "off": [
+      117,
+      254
+    ],
+    "nameEn": "Flower Delivery Destination"
+  },
+  "marker/custom/de3c2d5ec8e5413aacb79d02c5599102": {
+    "hint": "送花流程开始位置，如何能将花拿到更高处的位置？",
+    "hintEn": "The flower delivery starts here. How can you get the flower up to a higher level?",
+    "walkthrough": "请从[[标记:Checkpoints%2FCheckpointSwampLaunchPadTop]]出发到达此处，期间不能触碰其他任何存档点。\n取得花朵后，从送花路径#1出发自杀，然后复活返回[[标记:Checkpoints%2FCheckpointSwampLaunchPadTop]]，然后沿送花路径#2下行，将花朵带回上层。\n",
+    "walkthroughEn": "Start at [[标记:Checkpoints%2FCheckpointSwampLaunchPadTop]] and make your way here without touching any other checkpoints.\nPick up the flower and follow Flower Delivery Route #1 and let your character die so you respawn at [[标记:Checkpoints%2FCheckpointSwampLaunchPadTop]]. From there, head down along Flower Delivery Route #2 to bring the flower back to the upper level."
+  },
+  "path/74f3231942094b60baaec748197c79bf": {
+    "name": "送花路径 #1",
+    "nameEn": "Flower Delivery Route #1",
+    "color": "#ffce54",
+    "lines": [
+      [
+        [
+          3,
+          7,
+          176,
+          204
+        ],
+        [
+          4,
+          7,
+          121,
+          298
+        ],
+        [
+          4,
+          6,
+          125,
+          64
+        ],
+        [
+          4,
+          6,
+          352,
+          244
+        ]
+      ]
+    ]
+  },
+  "path/7c1373fa3db44452bbe732416b2721b7": {
+    "name": "送花路径 #2",
+    "nameEn": "Flower Delivery Route #2",
+    "color": "#ffce54",
+    "lines": [
+      [
+        [
+          4,
+          10,
+          458,
+          263
+        ],
+        [
+          4,
+          10,
+          122,
+          263
+        ],
+        [
+          4,
+          10,
+          6,
+          171
+        ],
+        [
+          3,
+          10,
+          461,
+          166
+        ],
+        [
+          3,
+          10,
+          332,
+          282
+        ],
+        [
+          4,
+          9,
+          194,
+          309
+        ],
+        [
+          4,
+          8,
+          104,
+          64
+        ],
+        [
+          4,
+          8,
+          254,
+          192
+        ]
+      ]
+    ]
+  },
+  "point/3de3e4c88fca4fef8cc6e39fb68382b1": {
+    "name": "送花中继点 #1",
+    "room": [
+      4,
+      11
+    ],
+    "off": [
+      500,
+      290
+    ],
+    "nameEn": "Flower Delivery Waypoint #1"
+  },
+  "marker/custom/3de3e4c88fca4fef8cc6e39fb68382b1": {
+    "hint": "在此处将花朵送到左侧垂直通道内。**务必保持花朵激活**，然后开始送花路径#3，到达[[标记:custom%2F828d7c2b270246f6a67cb610efe734b4]]",
+    "hintEn": "Move the flower into the vertical shaft on the left. **Keep the flower active** as you follow Flower Delivery Route #3 to [[标记:custom%2F828d7c2b270246f6a67cb610efe734b4]].",
+    "walkthrough": "",
+    "walkthroughEn": ""
+  },
+  "path/c20acbb1b5ab447d9c6af3cb3fa67ec2": {
+    "name": "送花路径 #3",
+    "nameEn": "Flower Delivery Route #3",
+    "color": "#ffce54",
+    "lines": [
+      [
+        [
+          4,
+          11,
+          512,
+          290
+        ],
+        [
+          5,
+          10,
+          1,
+          62
+        ],
+        [
+          5,
+          10,
+          200,
+          69
+        ],
+        [
+          5,
+          10,
+          218,
+          244
+        ],
+        [
+          4,
+          10,
+          155,
+          242
+        ],
+        [
+          4,
+          10,
+          26,
+          146
+        ],
+        [
+          2,
+          10,
+          498,
+          194
+        ],
+        [
+          2,
+          10,
+          0,
+          124
+        ],
+        [
+          1,
+          9,
+          52,
+          252
+        ],
+        [
+          1,
+          8,
+          228,
+          70
+        ],
+        [
+          1,
+          8,
+          362,
+          70
+        ],
+        [
+          1,
+          8,
+          257,
+          231
+        ],
+        [
+          1,
+          7,
+          258,
+          263
+        ],
+        [
+          1,
+          6,
+          107,
+          85
+        ],
+        [
+          1,
+          6,
+          202,
+          188
+        ],
+        [
+          2,
+          6,
+          392,
+          191
+        ],
+        [
+          2,
+          5,
+          401,
+          266
+        ],
+        [
+          2,
+          5,
+          154,
+          277
+        ],
+        [
+          1,
+          4,
+          553,
+          225
+        ],
+        [
+          2,
+          4,
+          481,
+          280
+        ],
+        [
+          15,
+          27,
+          464,
+          258
+        ],
+        [
+          15,
+          27,
+          362,
+          253
+        ],
+        [
+          6,
+          13,
+          203,
+          291
+        ],
+        [
+          7,
+          13,
+          181,
+          292
+        ],
+        [
+          7,
+          13,
+          377,
+          119
+        ],
+        [
+          7,
+          13,
+          483,
+          134
+        ],
+        [
+          7,
+          13,
+          455,
+          274
+        ],
+        [
+          7,
+          12,
+          562,
+          82
+        ],
+        [
+          7,
+          12,
+          124,
+          186
+        ],
+        [
+          6,
+          12,
+          601,
+          140
+        ],
+        [
+          5,
+          12,
+          457,
+          138
+        ],
+        [
+          5,
+          12,
+          141,
+          292
+        ],
+        [
+          4,
+          12,
+          474,
+          252
+        ]
+      ]
+    ]
+  },
+  "point/828d7c2b270246f6a67cb610efe734b4": {
+    "name": "送花中继点 #2",
+    "room": [
+      4,
+      12
+    ],
+    "off": [
+      333,
+      213
+    ],
+    "nameEn": "Flower Delivery Waypoint #2"
+  },
+  "marker/custom/828d7c2b270246f6a67cb610efe734b4": {
+    "hint": "从此处带着花朵出发，沿送花路径 #4行进，直至[[标记:custom%2F24bb9087fbd84921bc41ae9e29b90704]]",
+    "hintEn": "Take the flower from here and follow Flower Delivery Route #4 to [[标记:custom%2F24bb9087fbd84921bc41ae9e29b90704]].",
+    "walkthrough": "",
+    "walkthroughEn": ""
+  },
+  "path/96b131d85c114230bcc043dee6f3397f": {
+    "name": "送花路径 #4",
+    "nameEn": "Flower Delivery Route #4",
+    "color": "#ffce54",
+    "lines": [
+      [
+        [
+          4,
+          12,
+          334,
+          211
+        ],
+        [
+          5,
+          12,
+          132,
+          266
+        ],
+        [
+          5,
+          12,
+          535,
+          239
+        ],
+        [
+          6,
+          11,
+          288,
+          123
+        ],
+        [
+          6,
+          11,
+          284,
+          224
+        ],
+        [
+          5,
+          11,
+          278,
+          220
+        ],
+        [
+          4,
+          11,
+          552,
+          273
+        ],
+        [
+          4,
+          10,
+          637,
+          40
+        ],
+        [
+          5,
+          10,
+          324,
+          43
+        ],
+        [
+          5,
+          10,
+          456,
+          230
+        ],
+        [
+          6,
+          10,
+          478,
+          243
+        ],
+        [
+          6,
+          9,
+          451,
+          110
+        ],
+        [
+          6,
+          9,
+          534,
+          193
+        ],
+        [
+          6,
+          9,
+          531,
+          343
+        ],
+        [
+          7,
+          8,
+          109,
+          173
+        ],
+        [
+          7,
+          8,
+          25,
+          258
+        ],
+        [
+          6,
+          8,
+          119,
+          251
+        ]
+      ]
+    ]
+  },
+  "marker/Areas/SwampArea/SwampKnowledgeChamberPillar": {
+    "hint": "需要完成送花任务才能到达。",
+    "hintEn": "Complete the flower delivery to reach this pillar.",
+    "walkthrough": "参见[[标记:custom%2Fde3c2d5ec8e5413aacb79d02c5599102]]、[[标记:custom%2F24bb9087fbd84921bc41ae9e29b90704]]相关描述。",
+    "walkthroughEn": "See [[标记:custom%2Fde3c2d5ec8e5413aacb79d02c5599102]] and [[标记:custom%2F24bb9087fbd84921bc41ae9e29b90704]] for details."
+  },
+  "path/cc92091134ea415c802d130ce70b9ec2": {
+    "name": "沙漏奖杯路径",
+    "nameEn": "Hourglass Trophy Route",
+    "color": "#ffce54",
+    "lines": [
+      [
+        [
+          8,
+          8,
+          54,
+          292
+        ],
+        [
+          7,
+          8,
+          485,
+          275
+        ],
+        [
+          7,
+          8,
+          406,
+          333
+        ],
+        [
+          7,
+          7,
+          399,
+          68
+        ],
+        [
+          7,
+          7,
+          555,
+          136
+        ],
+        [
+          8,
+          7,
+          593,
+          128
+        ],
+        [
+          9,
+          7,
+          254,
+          221
+        ],
+        [
+          9,
+          6,
+          259,
+          192
+        ],
+        [
+          10,
+          6,
+          583,
+          200
+        ],
+        [
+          11,
+          6,
+          65,
+          129
+        ],
+        [
+          11,
+          6,
+          172,
+          221
+        ],
+        [
+          11,
+          6,
+          322,
+          256
+        ],
+        [
+          15,
+          27,
+          557,
+          257
+        ],
+        [
+          17,
+          27,
+          366,
+          253
+        ],
+        [
+          27,
+          10,
+          324,
+          165
+        ],
+        [
+          27,
+          9,
+          585,
+          96
+        ],
+        [
+          28,
+          9,
+          389,
+          135
+        ],
+        [
+          28,
+          8,
+          516,
+          40
+        ],
+        [
+          28,
+          7,
+          515,
+          300
+        ],
+        [
+          26,
+          7,
+          272,
+          296
+        ],
+        [
+          26,
+          6,
+          173,
+          64
+        ],
+        [
+          26,
+          6,
+          439,
+          92
+        ],
+        [
+          26,
+          6,
+          432,
+          256
+        ],
+        [
+          28,
+          6,
+          290,
+          219
+        ]
+      ]
+    ]
+  },
+  "path/68b015074e164cc3a7f12c6748c28305": {
+    "name": "方块移动路径",
+    "nameEn": "Block Movement Route",
+    "color": "#ffce54",
+    "lines": [
+      [
+        [
+          3,
+          17,
+          447,
+          160
+        ],
+        [
+          3,
+          17,
+          376,
+          159
+        ],
+        [
+          3,
+          17,
+          377,
+          85
+        ],
+        [
+          3,
+          17,
+          189,
+          85
+        ],
+        [
+          3,
+          17,
+          189,
+          52
+        ],
+        [
+          3,
+          17,
+          128,
+          53
+        ],
+        [
+          3,
+          18,
+          131,
+          130
+        ],
+        [
+          3,
+          18,
+          74,
+          128
+        ],
+        [
+          3,
+          18,
+          72,
+          161
+        ],
+        [
+          3,
+          18,
+          171,
+          161
+        ],
+        [
+          3,
+          18,
+          167,
+          287
+        ],
+        [
+          3,
+          18,
+          606,
+          287
+        ],
+        [
+          3,
+          18,
+          610,
+          243
+        ],
+        [
+          3,
+          18,
+          375,
+          240
+        ],
+        [
+          3,
+          18,
+          375,
+          120
+        ],
+        [
+          3,
+          18,
+          468,
+          119
+        ],
+        [
+          3,
+          18,
+          468,
+          83
+        ]
+      ]
+    ]
+  },
+  "point/26300cd4da134405b7dc24833ed9a0fa": {
+    "name": "方块移动起始点",
+    "room": [
+      3,
+      17
+    ],
+    "off": [
+      449,
+      159
+    ],
+    "nameEn": "Block Movement Start"
+  },
+  "point/8920258ee5af413b8e009a26e757f3de": {
+    "name": "探求者谜题 #1",
+    "room": [
+      3,
+      19
+    ],
+    "off": [
+      240,
+      219
+    ],
+    "nameEn": "Seeker Puzzle #1"
+  },
+  "point/78cceea5871c46428fe361a8e1d68b2c": {
+    "name": "探求者谜题 #2",
+    "room": [
+      0,
+      4
+    ],
+    "off": [
+      288,
+      188
+    ],
+    "nameEn": "Seeker Puzzle #2"
+  },
+  "point/a15fc76312be416f92cb4c44de33bfd6": {
+    "name": "探求者谜题 #3",
+    "room": [
+      29,
+      12
+    ],
+    "off": [
+      544,
+      219
+    ],
+    "nameEn": "Seeker Puzzle #3"
+  },
+  "path/e5bf38d398d54d73ab481ae8a7adc52a": {
+    "name": "星座一笔画",
+    "nameEn": "One-Stroke Constellation",
+    "color": "#ffce54",
+    "lines": [
+      [
+        [
+          28,
+          14,
+          399,
+          189
+        ],
+        [
+          28,
+          14,
+          458,
+          269
+        ],
+        [
+          28,
+          14,
+          473,
+          196
+        ],
+        [
+          28,
+          14,
+          366,
+          208
+        ],
+        [
+          28,
+          14,
+          396,
+          274
+        ],
+        [
+          28,
+          14,
+          432,
+          189
+        ],
+        [
+          28,
+          14,
+          413,
+          173
+        ],
+        [
+          28,
+          14,
+          399,
+          188
+        ]
+      ]
+    ]
+  },
+  "marker/custom/8920258ee5af413b8e009a26e757f3de": {
+    "hint": "参照 [[标记:custom%2F26300cd4da134405b7dc24833ed9a0fa]]。但是如何才能让方块停留在屏幕内？",
+    "hintEn": "Start at [[标记:custom%2F26300cd4da134405b7dc24833ed9a0fa]]. How can you keep the block from moving off the screen?",
+    "walkthrough": "参照[[标记:custom%2F96c1cf7ee271437ab67052c47a6be56c]]，地图触发后，实际上会在四周生成实体墙，从而阻断方块的继续前行。",
+    "walkthroughEn": "Use the technique described at [[标记:custom%2F96c1cf7ee271437ab67052c47a6be56c]]. When you activate the map, all four edges of the room become solid walls that stop the block."
+  },
+  "path/d0f4f5903ae44380bf335bf1b928435e": {
+    "name": "解锁移动方块路径",
+    "nameEn": "Route to Unlock the Movable Block",
+    "color": "#ffce54",
+    "lines": [
+      [
+        [
+          2,
+          14,
+          597,
+          44
+        ],
+        [
+          3,
+          14,
+          224,
+          288
+        ],
+        [
+          4,
+          14,
+          9,
+          262
+        ],
+        [
+          4,
+          14,
+          434,
+          199
+        ],
+        [
+          4,
+          14,
+          427,
+          43
+        ],
+        [
+          4,
+          14,
+          389,
+          38
+        ],
+        [
+          4,
+          14,
+          179,
+          195
+        ],
+        [
+          4,
+          14,
+          101,
+          106
+        ],
+        [
+          4,
+          14,
+          50,
+          78
+        ],
+        [
+          4,
+          14,
+          294,
+          257
+        ],
+        [
+          4,
+          14,
+          625,
+          268
+        ],
+        [
+          5,
+          14,
+          530,
+          76
+        ]
+      ]
+    ]
+  },
+  "point/31f87db475844deda08b0355a0ec2351": {
+    "name": "知识石柱 #2 起始",
+    "room": [
+      2,
+      14
+    ],
+    "off": [
+      597,
+      44
+    ],
+    "nameEn": "Pillar of Knowledge #2 Start"
+  },
+  "marker/custom/31f87db475844deda08b0355a0ec2351": {
+    "hint": "",
+    "hintEn": "",
+    "walkthrough": "从该处开始，沿 解锁移动方块路径 ，首先破坏 [[标记:TileMaps%2FBreakableTiles%40-243%2C-27]]，然后利用 [[标记:custom%2F28c23a35061b447a9de56a8d054f1dec]] 滚动破坏 [[标记:TileMaps%2FBreakableTiles%40-238%2C-40]]。破坏后向右出发先破坏 [[标记:Areas%2FCliffsArea%2FBreakableTundraSnowTiles%40-101%2C-15]]，然后利用漂浮石柱向上最终破坏 [[标记:Areas%2FCliffsArea%2FBreakableTundraSnowTiles%40-87%2C-22]]。",
+    "walkthroughEn": "Start here and follow the Route to Unlock the Movable Block. Break through [[标记:TileMaps%2FBreakableTiles%40-243%2C-27]] first. Then use the technique at [[标记:custom%2F28c23a35061b447a9de56a8d054f1dec]] to roll through [[标记:TileMaps%2FBreakableTiles%40-238%2C-40]].\nHead right and break through [[标记:Areas%2FCliffsArea%2FBreakableTundraSnowTiles%40-101%2C-15]]. Ride the floating pillars up to break through [[标记:Areas%2FCliffsArea%2FBreakableTundraSnowTiles%40-87%2C-22]]."
+  },
+  "marker/Areas/CliffsArea/TundraCliffsKnowledgeChamberPillar": {
+    "hint": "在 [[标记:Areas%2FCliffsArea%2FBreakableTundraSnowTiles%40-87%2C-22]] 下，隐藏着一块可以操作的方块。为此你需要破坏多处墙壁才能达到。",
+    "hintEn": "A movable block is hidden beneath [[标记:Areas%2FCliffsArea%2FBreakableTundraSnowTiles%40-87%2C-22]]. You’ll need to break through several walls to reach it.",
+    "walkthrough": "参见 [[标记:custom%2F31f87db475844deda08b0355a0ec2351]]",
+    "walkthroughEn": "See [[标记:custom%2F31f87db475844deda08b0355a0ec2351]]."
+  },
+  "marker/Areas/ForestArea/ForestKnowledgeChamberPillar": {
+    "hint": "需要破坏四周的荆棘，才能到达此处。为此，你需要从[[标记:Mechanisms%2FTorchPillars%2FPillarForest]] 处传火。\n[[标记:TileMaps%2FThornTiles%40707%2C-110]] 为什么延伸到了下面的房间？",
+    "hintEn": "To reach this pillar, you’ll need to clear the surrounding thorns. Bring the flame from [[标记:Mechanisms%2FTorchPillars%2FPillarForest]] to burn them away.\nWhy do the [[标记:TileMaps%2FThornTiles%40707%2C-110]] extend into the room below?",
+    "walkthrough": "",
+    "walkthroughEn": ""
+  },
+  "path/02d85d1f14874a03922f6b656d7aef6b": {
+    "name": "传火路径",
+    "nameEn": "Flame Relay Route",
+    "color": "#ffce54",
+    "lines": [
+      [
+        [
+          23,
+          18,
+          323,
+          250
+        ],
+        [
+          23,
+          18,
+          235,
+          246
+        ],
+        [
+          23,
+          18,
+          235,
+          304
+        ],
+        [
+          22,
+          18,
+          505,
+          307
+        ],
+        [
+          22,
+          18,
+          454,
+          268
+        ],
+        [
+          22,
+          18,
+          284,
+          266
+        ],
+        [
+          22,
+          18,
+          228,
+          321
+        ],
+        [
+          22,
+          17,
+          333,
+          104
+        ],
+        [
+          22,
+          17,
+          426,
+          103
+        ],
+        [
+          22,
+          17,
+          422,
+          203
+        ],
+        [
+          24,
+          17,
+          90,
+          123
+        ],
+        [
+          24,
+          17,
+          168,
+          75
+        ],
+        [
+          24,
+          17,
+          309,
+          81
+        ],
+        [
+          24,
+          17,
+          453,
+          225
+        ],
+        [
+          25,
+          17,
+          58,
+          267
+        ],
+        [
+          26,
+          17,
+          51,
+          267
+        ],
+        [
+          26,
+          17,
+          84,
+          301
+        ],
+        [
+          26,
+          17,
+          179,
+          299
+        ],
+        [
+          26,
+          17,
+          176,
+          259
+        ],
+        [
+          26,
+          17,
+          28,
+          141
+        ],
+        [
+          25,
+          17,
+          502,
+          39
+        ],
+        [
+          25,
+          17,
+          620,
+          141
+        ],
+        [
+          26,
+          17,
+          287,
+          151
+        ],
+        [
+          26,
+          17,
+          378,
+          232
+        ],
+        [
+          27,
+          17,
+          63,
+          230
+        ],
+        [
+          27,
+          17,
+          190,
+          145
+        ],
+        [
+          27,
+          17,
+          114,
+          118
+        ],
+        [
+          27,
+          17,
+          443,
+          7
+        ]
+      ]
+    ]
   }
 };

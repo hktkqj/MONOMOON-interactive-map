@@ -23,6 +23,36 @@ TOKEN = secrets.token_urlsafe(32)
 LOCK = threading.Lock()
 
 
+def valid_path(value, rooms, room_size):
+    if not isinstance(value, dict) or not {"name", "color", "lines"} <= value.keys() <= {"name", "nameEn", "color", "lines"}:
+        return False
+    for name in (value["name"], value.get("nameEn", "")):
+        if not isinstance(name, str) or len(name) > 80:
+            return False
+    if not value["name"].strip() or not isinstance(value["color"], str) or not re.fullmatch(r"#[0-9a-fA-F]{6}", value["color"]):
+        return False
+    if not isinstance(value["lines"], list) or not value["lines"]:
+        return False
+    for line in value["lines"]:
+        if not isinstance(line, list) or len(line) < 2:
+            return False
+        previous = None
+        for vertex in line:
+            if (not isinstance(vertex, list) or len(vertex) not in (4, 5)
+                    or not all(type(n) is int for n in vertex[:4])
+                    or tuple(vertex[:2]) not in rooms or vertex[:4] == previous
+                    or not all(0 <= n < limit for n, limit in zip(vertex[2:4], room_size))):
+                return False
+            if len(vertex) == 5:
+                note = vertex[4]
+                if (not isinstance(note, dict) or not note.keys() <= {"text", "textEn"}
+                        or not all(isinstance(s, str) and len(s) <= 2000 for s in note.values())
+                        or not any(s.strip() for s in note.values())):
+                    return False
+            previous = vertex[:4]
+    return True
+
+
 def atomic_write(path, data):
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
         temporary = Path(stream.name)
@@ -91,7 +121,7 @@ class AuthorHandler(SimpleHTTPRequestHandler):
             return self.reply(403, {"error": "仅本机作者页面可以发布"})
         try:
             length = int(self.headers.get("Content-Length", "0"))
-            if self.path not in ("/api/image", "/api/publish", "/api/point"):
+            if self.path not in ("/api/image", "/api/publish", "/api/point", "/api/path"):
                 return self.reply(404, {"error": "未知操作"})
             if not 0 < length <= (8_000_000 if self.path == "/api/image" else 1_000_000):
                 return self.reply(413, {"error": "内容过大，请缩小图片或缩短正文"})
@@ -114,7 +144,12 @@ class AuthorHandler(SimpleHTTPRequestHandler):
                 if self.path == "/api/point":
                     if not re.fullmatch(r"point/[0-9a-f]{32}", key):
                         return self.reply(400, {"error": "点位格式无效"})
-                if self.path == "/api/point" and value is None:
+                if self.path == "/api/path":
+                    if (not re.fullmatch(r"path/[0-9a-f]{32}", key)
+                            or (value is None and request["base"] is None)
+                            or (value is not None and not valid_path(value, self.server.rooms, self.server.room_size))):
+                        return self.reply(400, {"error": "路径格式无效，请检查名称和折线节点。"})
+                elif self.path == "/api/point" and value is None:
                     guide_key = "marker/custom/" + key.removeprefix("point/")
                     if request["base"] is None:
                         return self.reply(400, {"error": "请选择已有的自定义点位"})
@@ -150,7 +185,7 @@ class AuthorHandler(SimpleHTTPRequestHandler):
                         return self.reply(400, {"error": "每栏最多 60000 字符"})
                 if published.get(key) != request["base"]:
                     return self.reply(409, {"error": "此条目已有新版。请复制当前改动，刷新后合并。"})
-                if value is not None and (self.path == "/api/point" or any(body.strip() for body in value.values())):
+                if value is not None and (self.path != "/api/publish" or any(body.strip() for body in value.values())):
                     published[key] = value
                 else:
                     published.pop(key, None)

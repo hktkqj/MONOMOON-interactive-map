@@ -157,12 +157,42 @@
   #bubble { box-sizing:border-box; z-index:6; width:min(280px,calc(100vw - 16px)); max-height:calc(100dvh - 16px); overflow:auto; background:#1c1c24; user-select:text }
   #bubble header { display:flex; justify-content:space-between; align-items:center; gap:10px; color:#ffe6a0 }
   #bubble small { display:block; font-size:12px; margin:6px 0 3px }
+  #paths header,.path-row { display:flex; align-items:center; gap:6px }
+  #paths h2 { margin:0 auto 0 0 }
+  #pathList { max-height:25dvh; overflow:auto }
+  .path-row { margin-top:5px }
+  .path-row .path-name { flex:1; text-align:left; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; border-left:4px solid var(--path-color) }
+  #pathBar { z-index:7; bottom:12px; right:12px; box-sizing:border-box; max-width:calc(100vw - 24px); padding:8px 10px; background:#18231ff5; font-size:12px }
+  #pathBar .row { gap:5px; margin:6px 0 0 }
+  #pathBar button { padding-inline:7px }
+  #pathNotes[aria-pressed="true"] { color:#ffe19b; border-color:#ffe19b }
+  #notePins { position:fixed; inset:0; pointer-events:none; overflow:hidden }
+  #notePins button { position:absolute; top:0; left:0; pointer-events:auto; padding:0 5px; min-width:25px; min-height:24px; font-weight:bold; background:#14201f; color:var(--pin); border:2px solid currentColor; border-radius:9px; box-shadow:0 1px 5px #000b }
+  #notePins button.filled { color:#101619; background:var(--pin) }
+  #notePins button::after { content:""; position:absolute; top:100%; left:50%; transform:translateX(-50%); border:6px solid transparent; border-top-color:var(--pin) }
+  #notePins button.below::after { top:auto; bottom:100%; transform:translateX(-50%) rotate(180deg) }
+  #notePins button:hover,#notePins button:focus-visible { outline:2px solid #fff }
+  #noteDialog { width:min(440px,calc(100vw - 24px)); overflow-wrap:anywhere }
+  #noteNode { width:100%; margin:12px 0; appearance:auto; background-image:none }
+  #noteEditor textarea { display:block; min-height:76px; margin:4px 0 10px }
+  #noteText { white-space:pre-wrap; margin:0 0 14px }
+  #pathBar small { color:#d7e4de; font-size:12px }
+  #pathColor { width:32px; height:30px; padding:2px; border:1px solid #72877e; border-radius:6px; background:#27352d; cursor:pointer }
+  #pathFinish,#pathSave { background:#9edcc4; color:#132920; font-weight:600 }
+  #pathDelete,.path-row .path-delete,#pathDeleteConfirm { color:#ffafa5; border-color:#975951 }
+  #pathDialog,#pathDeleteDialog { width:min(410px,calc(100vw - 24px)) }
+  #pathDeleteName { overflow-wrap:anywhere; color:#f1dfba }
+  #pathDialog label { display:block; margin:10px 0 }
+  #pathDialog input { display:block; box-sizing:border-box; width:100%; padding:7px; border:1px solid #687365; border-radius:5px; background:#101612; color:inherit; font:inherit }
+  #map.drawing:not(.panning) { cursor:crosshair }
+  #map.drawing ~ :is(#status,#helpDock) { display:none }
 </style>
 </head>
 <body>
 <canvas id="map"></canvas>
 <canvas id="light" aria-hidden="true" hidden></canvas>
 <canvas id="features" aria-hidden="true"></canvas>
+<div id="notePins"></div>
 <div id="loading">正在加载地图…</div>
 
 <div id="left" class="panel">
@@ -191,6 +221,10 @@
     <label><input id="markerNames" type="checkbox" checked><span>标记名称</span></label>
   </div>
 </section>
+<section id="paths" class="dock-section" aria-labelledby="pathsTitle" hidden>
+  <header><h2 id="pathsTitle">攻略路径</h2><button id="addPath" hidden>＋ 绘制路径</button></header>
+  <div id="pathList"></div>
+</section>
 <section id="legend" class="dock-section" aria-labelledby="markerLayersTitle">
   <h2 id="markerLayersTitle">标记图层</h2>
   <input id="markerSearch" type="search" aria-label="搜索标记" aria-controls="searchResults" autocomplete="off">
@@ -218,6 +252,55 @@
     </ul>
   </section>
 </div>
+<div id="pathBar" class="panel" hidden>
+  <small id="pathHint" role="status"></small>
+  <div class="row">
+    <input id="pathColor" type="color" aria-label="路径颜色" title="路径颜色">
+    <button id="pathUndo" title="Ctrl+Z">撤销</button>
+    <button id="pathNext">另起一段</button>
+    <button id="pathNotes" aria-pressed="false">节点评论</button>
+    <button id="pathFinish">完成</button>
+    <button id="pathCancel">取消</button>
+  </div>
+</div>
+<dialog id="noteDialog" class="guide-dialog" aria-labelledby="noteTitle">
+  <h2 id="noteTitle">节点评论</h2>
+  <div id="notePath" class="guide-status" hidden></div>
+  <select id="noteNode" aria-label="选择节点"></select>
+  <div id="noteText"></div>
+  <div id="noteEditor" hidden>
+    <label>评论（中文）<textarea id="noteZh" rows="3" maxlength="2000" lang="zh-CN"></textarea></label>
+    <label>评论（英文）<textarea id="noteEn" rows="3" maxlength="2000" lang="en"></textarea></label>
+    <p class="guide-status">清空两栏可移除评论。修改会在发布路径后生效。</p>
+  </div>
+  <div class="guide-actions">
+    <button id="noteClose">关闭</button>
+    <button id="noteApply" hidden>应用评论</button>
+  </div>
+</dialog>
+<dialog id="pathDialog" class="guide-dialog" aria-labelledby="pathTitle">
+  <form id="pathForm">
+    <h2 id="pathTitle">发布路径</h2>
+    <label>名称（中文）<input id="pathName" maxlength="80" autocomplete="off"></label>
+    <label>名称（英文）<input id="pathNameEn" maxlength="80" autocomplete="off"></label>
+    <p class="guide-status" id="pathMessage" role="status"></p>
+    <div class="guide-actions">
+      <button type="button" id="pathBack">继续绘制</button>
+      <button type="button" id="pathDelete" hidden>删除路径</button>
+      <button type="submit" id="pathSave">发布路径</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="pathDeleteDialog" class="guide-dialog" aria-labelledby="pathDeleteTitle" aria-describedby="pathDeleteName pathDeleteInfo">
+  <h2 id="pathDeleteTitle">删除路径</h2>
+  <p id="pathDeleteName"></p>
+  <p id="pathDeleteInfo">将删除这条路径的所有折线。此操作无法撤销。</p>
+  <p class="guide-status" id="pathDeleteMessage" role="status"></p>
+  <div class="guide-actions">
+    <button id="pathDeleteCancel" autofocus>取消</button>
+    <button id="pathDeleteConfirm">确认删除</button>
+  </div>
+</dialog>
 <dialog id="pointDialog" class="guide-dialog" aria-labelledby="pointTitle">
   <form id="pointForm">
     <h2 id="pointTitle">新增自定义点位</h2>
@@ -245,6 +328,7 @@
 <script src="../guides/published.js"></script>
 <script src="../guides/author.js"></script>
 <script src="../guides/guide.js"></script>
+<script src="paths.js"></script>
 <script>
 (() => {
   const L = window.LAYOUT;
@@ -472,8 +556,9 @@
     }
     ctx.restore();
   }
-  function drawArrow(point, angle) {
+  function drawArrow(point, angle, scale = 1) {
     ctx.save(); ctx.translate(point.sx,point.sy); ctx.rotate(angle);
+    ctx.scale(scale, scale);
     ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(-8,-4); ctx.lineTo(-8,4); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.restore();
   }
@@ -753,7 +838,8 @@
   function draw(parts) {
     if (parts & POINTER) {
       const {inside, sx, sy} = state.mouse;
-      const next = inside && !flightTarget && !pinch && !(drag && moved) ? hitTest(sx, sy) : null;
+      const next = inside && !paths.editing && !flightTarget && !pinch && !(drag && moved) ? hitTest(sx, sy) : null;
+      if (paths.editing) parts |= FEATURES;
       if (next !== hover) { hover = next; parts |= FEATURES; }
       showTip(hover, sx, sy);
       if (inside && state.moon && !state.pinned && !drag && !pinch) {
@@ -774,6 +860,7 @@
       drawOverlays();
       drawRoutes();
       drawMarkers();
+      paths.draw(ctx, state.mouse.inside && !drag && !pinch ? state.mouse : null);
       positionBubble();
     }
     if (parts & POINTER) updateStatus();
@@ -890,7 +977,10 @@
   canvas.addEventListener('pointerup', e => {
     let tappedMarker = false;
     if (pointers.has(e.pointerId) && drag && !moved && !wasMultitouch && e.button === 0) {
-      if (pickingPoint) {
+      if (paths.editing) {
+        tappedMarker = true;
+        paths.addVertex(mapVertex(e.clientX, e.clientY));
+      } else if (pickingPoint) {
         tappedMarker = true;
         choosePoint(e.clientX, e.clientY);
       } else {
@@ -902,7 +992,7 @@
     pointers.delete(e.pointerId);
     canvas.classList.remove('panning');
     if (pointers.size < 2) pinch = null;
-    if (drag && !moved && !wasMultitouch && !tappedMarker && state.moon) {
+    if (drag && !moved && !wasMultitouch && !tappedMarker && !paths.editing && state.moon) {
       // click: toggle pin. Clicking on the moon itself releases it.
       const { sx, sy } = worldToScreen(state.light.x, state.light.y);
       if (state.pinned && Math.hypot(e.clientX - sx, e.clientY - sy) < 22) setPinned(false);
@@ -917,11 +1007,34 @@
     e.preventDefault();
     zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0015)), true);
   }, { passive: false });
-  canvas.addEventListener('dblclick', e => zoomAt(e.clientX, e.clientY, 2));
+  canvas.addEventListener('dblclick', e => { if (!paths.editing) zoomAt(e.clientX, e.clientY, 2); });
   canvas.addEventListener('contextmenu', e => e.preventDefault());
 
   // ------------------------------------------------------------------ controls
   const $ = id => document.getElementById(id);
+  const paths = createGuidePaths({
+    worldToScreen, routePoint, drawArrow, redraw: () => requestDraw(FEATURES | POINTER),
+    setEditing(enabled) {
+      stopFlight();
+      openMarker(null);
+      canvas.classList.toggle('drawing', enabled);
+      $('addPoint').disabled = $('pointEdit').disabled = enabled;
+      if (enabled && VW <= 640) setSidebarOpen(false);
+    },
+    locate(points) {
+      stopFlight();
+      openMarker(null);
+      if (VW <= 640) setSidebarOpen(false);
+      const inset = sidebarInset();
+      const xs = points.map(p => p.x), ys = points.map(p => p.y);
+      const x1 = Math.min(...xs), x2 = Math.max(...xs), y1 = Math.min(...ys), y2 = Math.max(...ys);
+      fitted = false;
+      view.scale = Math.min(2, (VW - inset) * .8 / Math.max(1, x2 - x1), VH * .7 / Math.max(1, y2 - y1));
+      view.x = (x1 + x2) / 2 - inset / (2 * view.scale);
+      view.y = (y1 + y2) / 2;
+      requestDraw();
+    }
+  });
   let pickingPoint = false, pendingPoint = null, publishingPoint = false;
   Guide.canAuthor.then(available => {
     $('addPoint').hidden = !available;
@@ -929,6 +1042,7 @@
   });
   function setPicking(enabled) {
     pickingPoint = enabled;
+    $('paths').inert = enabled;
     canvas.style.cursor = enabled ? 'crosshair' : '';
     $('addPoint').textContent = enabled ? Locale.t('取消选点') : Locale.t('＋ 新增自定义点位');
     $('pickStatus').textContent = enabled ? Locale.t('点击地图房间选择位置，Esc 取消。') : '';
@@ -955,17 +1069,21 @@
     openMarker(null);
     setPicking(true);
   };
-  function choosePoint(sx, sy) {
+  function mapVertex(sx, sy) {
     const world = screenToWorld(sx, sy), room = roomAt(world.x, world.y);
-    if (!room) {
+    if (!room) return null;
+    const coords = [room.rx, room.ry], cell = L.roomCells[coords.join(',')];
+    const off = [Math.floor((world.x - cell[0]*RW)/L.scaleZ1), Math.floor((world.y - cell[1]*RH)/L.scaleZ1)];
+    return {room:coords, off};
+  }
+  function choosePoint(sx, sy) {
+    const vertex = mapVertex(sx, sy);
+    if (!vertex) {
       $('pickStatus').textContent = Locale.t('此处为空白区域，请点击房间内的位置。');
       return;
     }
-    const coords = [room.rx, room.ry], cell = L.roomCells[coords.join(',')];
-    const off = [Math.floor((world.x - cell[0]*RW)/L.scaleZ1), Math.floor((world.y - cell[1]*RH)/L.scaleZ1)];
     pendingPoint ??= {id:crypto.randomUUID().replaceAll('-',''), base:null, name:''};
-    pendingPoint.room = coords;
-    pendingPoint.off = off;
+    Object.assign(pendingPoint, vertex);
     setPicking(false);
     showPointForm();
   }
@@ -1229,13 +1347,17 @@
   updateLayerCount();
   $('markerNames').addEventListener('change', e => { state.markerNames = e.target.checked; requestDraw(FEATURES); });
   addEventListener('keydown', e => {
-    if ($('pointDialog').open) return;
+    if ($('pointDialog').open || $('pathDialog').open || $('pathDeleteDialog').open || $('noteDialog').open) return;
     if (pickingPoint && e.key === 'Escape') { e.preventDefault(); cancelPicking(); return; }
     if (Guide.open) return;
+    if (paths.editing && e.key === 'Escape') { e.preventDefault(); paths.cancel(); return; }
     if (e.key === 'Escape' && !$('help').hidden) { setHelpOpen(false); return; }
     if (e.key === 'Escape' && activeMarker) { openMarker(null); return; }
     // ignore keys typed into text fields / selects; checkbox focus must not swallow the shortcuts
     if (e.target.tagName === 'SELECT' || (e.target.tagName === 'INPUT' && !['checkbox', 'button'].includes(e.target.type))) return;
+    if (paths.editing && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+      e.preventDefault(); paths.undo(); return;
+    }
     if (e.key.startsWith('Arrow') || e.key === 'Escape') stopFlight();
     if (e.key.startsWith('Arrow')) fitted = false;
     switch (e.key) {

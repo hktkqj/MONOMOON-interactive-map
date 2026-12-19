@@ -26,7 +26,7 @@ def release_files():
         yield name, html.replace(AUTHOR_SCRIPT, "").encode()
     names = [
         "index.html", "guides/guide.css", "guides/guide.js", "guides/locale.js",
-        "interactive/layout.js", "interactive/markers.js",
+        "interactive/layout.js", "interactive/markers.js", "interactive/paths.js",
         "book_pages/catalog.js", "book_pages/illustrations/single-page.png",
     ]
     for pattern in ("interactive/icons/*.png", "interactive/tiles/**/*.png", "book_pages/*.png"):
