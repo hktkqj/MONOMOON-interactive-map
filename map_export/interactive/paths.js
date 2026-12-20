@@ -44,6 +44,20 @@ function createGuidePaths({worldToScreen, routePoint, drawArrow, redraw, setEdit
       }));
     }
   }
+  function setupNoteTools(input) {
+    const tools = $(input.id + 'Tools');
+    if (tools.childElementCount) return;
+    tools.append(...Guide.referencePickers(text => {
+      const {selectionStart, selectionEnd} = input;
+      if (input.value.length - (selectionEnd - selectionStart) + text.length > input.maxLength) {
+        $('noteStatus').textContent = t('插入引用后将超过 2000 字符，请先缩短评论。');
+        return;
+      }
+      input.setRangeText(text, selectionStart, selectionEnd, 'end');
+      input.dispatchEvent(new Event('input'));
+      input.focus();
+    }));
+  }
   function showNotes(id) {
     // Keep edits local to this dialog until Apply, even when switching between nodes.
     const notes = pins.map(({line, index}) => ({...line[index][4]}));
@@ -51,8 +65,28 @@ function createGuidePaths({worldToScreen, routePoint, drawArrow, redraw, setEdit
     picker.replaceChildren(...pins.map(({position, pathName}, i) =>
       new Option(!draft && visible.size > 1 ? position + ' · ' + pathName : position, i)));
     picker.selectedIndex = id;
-    $('noteEditor').hidden = $('noteApply').hidden = !draft;
-    $('noteText').hidden = !!draft;
+    $('noteEditor').hidden = $('noteApply').hidden = $('notePreview').hidden = !draft;
+    if (draft) {
+      setupNoteTools($('noteZh'));
+      setupNoteTools($('noteEn'));
+    }
+    const renderNote = () => {
+      const block = Guide.renderBody(Locale.field(notes[picker.selectedIndex], 'text'));
+      // Following a preview link must not discard the unpublished route.
+      if (draft) {
+        for (const link of block.querySelectorAll('a')) {
+          link.onclick = null;
+          link.target = '_blank';
+          link.rel = 'noopener';
+        }
+      }
+      $('noteText').replaceChildren(block);
+    };
+    $('notePreview').onclick = renderNote;
+    function clearPreview() {
+      $('noteText').replaceChildren();
+      $('noteStatus').textContent = '';
+    }
     $('noteClose').textContent = t(draft ? '取消' : '关闭');
     picker.onchange = () => {
       const note = notes[picker.selectedIndex];
@@ -60,11 +94,12 @@ function createGuidePaths({worldToScreen, routePoint, drawArrow, redraw, setEdit
       $('notePath').textContent = pins[picker.selectedIndex].pathName;
       $('noteZh').value = note.text || '';
       $('noteEn').value = note.textEn || '';
-      $('noteText').textContent = Locale.field(note, 'text');
+      clearPreview();
+      if (!draft) renderNote();
     };
     picker.onchange();
-    $('noteZh').oninput = () => { notes[picker.selectedIndex].text = $('noteZh').value; };
-    $('noteEn').oninput = () => { notes[picker.selectedIndex].textEn = $('noteEn').value; };
+    $('noteZh').oninput = () => { notes[picker.selectedIndex].text = $('noteZh').value; clearPreview(); };
+    $('noteEn').oninput = () => { notes[picker.selectedIndex].textEn = $('noteEn').value; clearPreview(); };
     $('noteApply').onclick = () => {
       if (!draft) return;
       pins.forEach(({line, index}, i) => {
@@ -81,7 +116,9 @@ function createGuidePaths({worldToScreen, routePoint, drawArrow, redraw, setEdit
   }
   $('noteClose').onclick = () => $('noteDialog').close();
   $('pathNotes').onclick = () => { commenting = !commenting; update(); };
+  const toggles = new Map();
   function renderList() {
+    toggles.clear();
     $('paths').hidden = !author && !published.size;
     $('addPath').hidden = !author;
     $('pathList').replaceChildren();
@@ -92,6 +129,7 @@ function createGuidePaths({worldToScreen, routePoint, drawArrow, redraw, setEdit
       const toggle = document.createElement('input');
       toggle.type = 'checkbox';
       toggle.checked = visible.has(key);
+      toggles.set(key, toggle);
       toggle.setAttribute('aria-label', (english ? 'Show ' : '显示') + name);
       toggle.onchange = () => {
         if (toggle.checked) visible.add(key);
@@ -104,13 +142,7 @@ function createGuidePaths({worldToScreen, routePoint, drawArrow, redraw, setEdit
       label.style.setProperty('--path-color', path.color);
       label.textContent = name;
       label.title = t('显示并定位路径') + ' · ' + name;
-      label.onclick = () => {
-        toggle.checked = true;
-        visible.add(key);
-        buildPins();
-        focusPath(path);
-        redraw();
-      };
+      label.onclick = () => showPath(key);
       row.append(toggle, label);
       if (author) {
         const edit = document.createElement('button');
@@ -128,6 +160,16 @@ function createGuidePaths({worldToScreen, routePoint, drawArrow, redraw, setEdit
     }
   }
   Guide.canAuthor.then(available => { author = available; renderList(); });
+
+  function showPath(key) {
+    const path = published.get(key);
+    if (!path || draft) return;
+    visible.add(key);
+    toggles.get(key).checked = true;
+    buildPins();
+    focusPath(path);
+    redraw();
+  }
 
   function draw(ctx, mouse) {
     if (!draft && !visible.size) return;
@@ -303,5 +345,5 @@ function createGuidePaths({worldToScreen, routePoint, drawArrow, redraw, setEdit
   $('pathDelete').onclick = () => confirmDelete(draft.key, draft.base);
   $('pathDeleteCancel').onclick = () => $('pathDeleteDialog').close();
   $('pathDeleteDialog').oncancel = event => { if (saving) event.preventDefault(); };
-  return {draw, addVertex, undo, cancel, get editing() { return !!draft; }};
+  return {draw, addVertex, undo, cancel, showPath, getPath:key => published.get(key), get editing() { return !!draft; }};
 }

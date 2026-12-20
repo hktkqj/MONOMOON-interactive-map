@@ -72,7 +72,11 @@
   .dock-head { display:grid; grid-template-areas:"title book" "language book"; grid-template-columns:1fr auto; align-items:center; gap:5px 10px; padding:11px 14px 7px }
   .dock-head h1 { grid-area:title; margin:0; font:600 16px Georgia,serif; letter-spacing:.13em; color:#f1dfba }
   .dock-head .language-picker { grid-area:language; justify-self:start }
-  #sidebarToggle { display:flex; align-items:center; justify-content:space-between; gap:8px; flex:none; margin:2px 10px 5px; padding:4px 9px; border-color:#40514a; background:#242e2b; color:#d3ddd4 }
+  .dock-actions { display:flex; gap:7px; margin:2px 10px 5px }
+  #endingToggle { flex:1; color:#f5dfae; border-color:#8f7c56; background:#373427; font-weight:600 }
+  #endingToggle::before { content:"✧"; margin-right:7px }
+  #endingToggle:hover { background:#49412d }
+  #sidebarToggle { display:flex; align-items:center; justify-content:space-between; flex:1; gap:8px; padding:4px 9px; border-color:#40514a; background:#242e2b; color:#d3ddd4 }
   #sidebarToggle:hover { background:#354b46 }
   #sidebarToggle::after { content:""; width:6px; height:6px; margin-inline-end:2px; border:solid currentColor; border-width:0 1px 1px 0; transform:translateY(-2px) rotate(45deg) }
   #sidebarToggle[aria-expanded="true"]::after { transform:translateY(2px) rotate(225deg) }
@@ -175,7 +179,8 @@
   #noteDialog { width:min(440px,calc(100vw - 24px)); overflow-wrap:anywhere }
   #noteNode { width:100%; margin:12px 0; appearance:auto; background-image:none }
   #noteEditor textarea { display:block; min-height:76px; margin:4px 0 10px }
-  #noteText { white-space:pre-wrap; margin:0 0 14px }
+  #noteEditor select { flex:1; min-width:125px; appearance:auto; background-image:none; font-size:13px }
+  #noteText:not(:empty) { margin:0 0 14px }
   #pathBar small { color:#d7e4de; font-size:12px }
   #pathColor { width:32px; height:30px; padding:2px; border:1px solid #72877e; border-radius:6px; background:#27352d; cursor:pointer }
   #pathFinish,#pathSave { background:#9edcc4; color:#132920; font-weight:600 }
@@ -186,6 +191,61 @@
   #pathDialog input { display:block; box-sizing:border-box; width:100%; padding:7px; border:1px solid #687365; border-radius:5px; background:#101612; color:inherit; font:inherit }
   #map.drawing:not(.panning) { cursor:crosshair }
   #map.drawing ~ :is(#status,#helpDock) { display:none }
+  #endingDialog { padding:0; font-size:14px; overflow:hidden }
+  #endingDialog[open] { display:flex; flex-direction:column }
+  #endingDialog header { padding:14px 16px 10px }
+  #endingDialog > header { flex-wrap:nowrap }
+  #endingDialog > header button { font-size:13px }
+  #endingClose { margin-left:auto }
+  #endingDialog #endingQuestion { font-size:17px; color:#f0dfb2; margin:4px 0 12px }
+  #endingList.topics { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px }
+  #endingList.topics button { min-height:60px; gap:6px; padding:10px }
+  #endingList.topics button::after { content:"›"; margin-left:auto; color:#9edcc4; font-size:18px }
+  #endingList.topics svg { width:24px; height:24px; flex:none; stroke:#e8ce90; stroke-width:1.6; fill:none; stroke-linecap:round; stroke-linejoin:round }
+  #markerGuide summary { cursor:pointer; color:#b4e5d4; padding:5px 0 }
+  #endingDialog footer { padding:10px 16px; border-top:1px solid #43564b; display:flex; justify-content:center }
+  #endingMode { color:#efcf90; background:none; border:0; box-shadow:none; font-size:13px }
+  #endingMode:hover { text-decoration:underline }
+  #endingWarning { width:min(430px,calc(100vw - 24px)) }
+  #endingWarning h2 { color:#ffc38e }
+  #endingWarning button { font-size:14px }
+  #endingConfirm { border-color:#b2875e; color:#ffdaaa }
+  @media (max-width:400px) {
+    #endingList.topics button { font-size:13px; padding:7px }
+    #endingList.topics svg { width:18px; height:18px }
+    #endingDialog > header h2 { font-size:16px }
+  }
+  #endingDialog nav { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:0 16px }
+  #endingDialog nav button { padding:7px 2px; border-radius:7px; font-size:13px }
+  #endingDialog button[aria-pressed=true] { background:#f0dfb2; border-color:#f0dfb2; color:#20261e; font-weight:600 }
+  #endingBody { overflow:auto; overscroll-behavior:contain; padding:0 16px 16px; scrollbar-color:#58625b transparent }
+  #endingBody p { color:#c0cec5; margin:12px 0 }
+  #endingGoals { display:flex; flex-wrap:wrap; gap:6px; padding:6px 0 10px; margin-top:-6px; background:#19211e }
+  @media (min-height:480px) {
+    #endingGoals { position:sticky; top:0; z-index:1 }
+    #endingBody { scroll-padding-top:80px }
+  }
+  #endingDialog button[aria-pressed] { transition:none }
+  #endingGoals:empty { display:none }
+  #endingGoals button { font-size:13px; border-radius:16px; padding:5px 10px }
+  #orbPicker { margin-bottom:12px }
+  #orbPicker > header { padding:0 0 6px; flex-wrap:nowrap; font-size:13px; color:#c0cec5; height:3.2em }
+  #orbCaption { line-height:1.4; overflow-wrap:anywhere }
+  @media (max-width:360px) { #orbPicker > header { height:4.4em } }
+  #orbNumbers { flex:none; font-size:12px; border-radius:6px }
+  #orbDial { position:relative; width:min(100%,max(310px,calc(86dvh - 265px)),472px); aspect-ratio:1; margin:auto }
+  #orbDial img { width:100%; max-height:none; margin:0; border-radius:50%; user-select:none }
+  #orbDial button { position:absolute; transform:translate(-50%,-50%); width:10.8%; aspect-ratio:1; min-height:0; padding:0; border-radius:50%; border:0; background:none; box-shadow:none; display:grid; place-items:center; touch-action:manipulation }
+  #orbDial button:is(:hover,:focus-visible,:active) { outline:2px solid #fff5be; box-shadow:inset 0 0 0 2px #151b1a,0 0 10px #fff4ad; background:#fff3 }
+  #orbDial span { visibility:hidden; display:grid; place-items:center; width:63%; aspect-ratio:1; border-radius:50%; font:700 clamp(11px,3vw,15px)/1 system-ui; color:white; background:#101815cf; pointer-events:none }
+  #orbDial.numbered span,#orbDial button:is(:hover,:focus-visible,:active) span { visibility:visible }
+  #endingList { display:grid; gap:6px }
+  #endingList :is(button,a) { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:46px; box-sizing:border-box; padding:7px 11px; color:inherit; background:#222f29; border:1px solid #43564b; border-radius:7px; text-decoration:none; text-align:left; overflow-wrap:anywhere }
+  #endingList :is(button,a):is(:hover,:focus-visible) { background:#2f443a; border-color:#91b5a2 }
+  #endingList small { color:#b2c4bb; font-size:12px; display:block; font-variant-numeric:tabular-nums }
+  #endingList .destination { color:#9edcc4; flex:none; font-size:12px }
+  #endingList .partial { color:#e1c798 }
+  #endingList .unavailable { padding:9px; color:#c0c1bc }
 </style>
 </head>
 <body>
@@ -201,7 +261,10 @@
   <a id="bookLink" href="../book_pages/index.html">书页图鉴</a>
   <label class="language-picker"><span aria-hidden="true">🌐</span><select id="languagePicker" aria-label="显示语言"></select></label>
 </header>
-<button id="sidebarToggle" type="button" aria-controls="sidebarControls" aria-expanded="false">展开</button>
+<div class="dock-actions">
+  <button id="endingToggle" type="button" aria-haspopup="dialog" aria-controls="endingDialog">探索向导</button>
+  <button id="sidebarToggle" type="button" aria-controls="sidebarControls" aria-expanded="false">展开</button>
+</div>
 <div id="sidebarControls" hidden>
 <section id="hud" class="dock-section" aria-labelledby="mapViewTitle">
   <h2 id="mapViewTitle">地图视图</h2>
@@ -263,18 +326,51 @@
     <button id="pathCancel">取消</button>
   </div>
 </div>
+<dialog id="endingDialog" class="guide-dialog" aria-labelledby="endingTitle">
+  <header>
+    <button id="endingBack" hidden>返回</button>
+    <h2 id="endingTitle">探索向导</h2>
+    <button id="endingClose">关闭</button>
+  </header>
+  <nav id="endingChoices" aria-label="选择结局" hidden></nav>
+  <div id="endingBody">
+    <h3 id="endingQuestion" tabindex="-1"></h3>
+    <p id="endingSummary" hidden></p>
+    <div id="endingGoals" role="group" aria-label="选择目标"></div>
+    <section id="orbPicker" hidden>
+      <header><span id="orbCaption"></span><button id="orbNumbers" aria-pressed="false" aria-controls="orbDial"></button></header>
+      <div id="orbDial"><img src="orb-dial.webp" alt="" loading="lazy" draggable="false"></div>
+    </section>
+    <div id="endingList"></div>
+  </div>
+  <footer><button id="endingMode" aria-haspopup="dialog">切换到结局向导</button></footer>
+</dialog>
+<dialog id="endingWarning" class="guide-dialog" aria-labelledby="endingWarningTitle" aria-describedby="endingWarningText">
+  <h2 id="endingWarningTitle">严重剧透提示</h2>
+  <p id="endingWarningText">结局向导会直接显示结局数量、解锁顺序和达成条件。确定要查看吗？</p>
+  <div class="guide-actions">
+    <button id="endingCancel" autofocus>继续探索</button>
+    <button id="endingConfirm">确认查看剧透</button>
+  </div>
+</dialog>
 <dialog id="noteDialog" class="guide-dialog" aria-labelledby="noteTitle">
   <h2 id="noteTitle">节点评论</h2>
   <div id="notePath" class="guide-status" hidden></div>
   <select id="noteNode" aria-label="选择节点"></select>
-  <div id="noteText"></div>
   <div id="noteEditor" hidden>
-    <label>评论（中文）<textarea id="noteZh" rows="3" maxlength="2000" lang="zh-CN"></textarea></label>
-    <label>评论（英文）<textarea id="noteEn" rows="3" maxlength="2000" lang="en"></textarea></label>
+    <label for="noteZh">评论（中文）</label>
+    <div class="guide-tools" id="noteZhTools"></div>
+    <textarea id="noteZh" rows="3" maxlength="2000" lang="zh-CN"></textarea>
+    <label for="noteEn">评论（英文）</label>
+    <div class="guide-tools" id="noteEnTools"></div>
+    <textarea id="noteEn" rows="3" maxlength="2000" lang="en"></textarea>
+    <p class="guide-status" id="noteStatus" role="status"></p>
     <p class="guide-status">清空两栏可移除评论。修改会在发布路径后生效。</p>
   </div>
+  <div id="noteText"></div>
   <div class="guide-actions">
     <button id="noteClose">关闭</button>
+    <button id="notePreview" hidden>预览</button>
     <button id="noteApply" hidden>应用评论</button>
   </div>
 </dialog>
@@ -329,6 +425,7 @@
 <script src="../guides/author.js"></script>
 <script src="../guides/guide.js"></script>
 <script src="paths.js"></script>
+<script src="endings.js"></script>
 <script>
 (() => {
   const L = window.LAYOUT;
@@ -675,7 +772,7 @@
   function markerName(marker) {
     return Guide.displayName(marker) + (marker.sub ? ' · ' + Locale.t(marker.sub) : '');
   }
-  function openMarker(marker, updateHistory = true) {
+  function openMarker(marker, updateHistory = true, exploring = false) {
     if (updateHistory && marker) {
       const hash = '#' + new URLSearchParams({marker:marker.noteKey});
       if (location.hash !== hash) history.pushState(null, '', hash);
@@ -689,7 +786,15 @@
     showTip(null);
     document.getElementById('bubbleTitle').textContent = markerName(marker);
     document.getElementById('bubblePlace').textContent = Locale.t('房间') + ' (' + marker.room.join(', ') + ') · ' + Locale.t(L.labels[marker.room.join(',')]);
-    Guide.marker(document.getElementById('markerGuide'), marker, markerName(marker));
+    const guide = $('markerGuide');
+    Guide.marker(guide, marker, markerName(marker));
+    if (exploring) {
+      const details = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = Locale.english ? 'Show hint' : '查看提示';
+      details.append(summary, guide.firstChild);
+      guide.append(details);
+    }
     $('pointEdit').hidden = marker.k !== 'custom' || $('addPoint').hidden;
     positionBubble();
   }
@@ -910,7 +1015,7 @@
     flightFrame = 0;
     flightTarget = null;
   }
-  function flyToMarker(marker, {fromBook = false, updateHistory = true} = {}) {
+  function flyToMarker(marker, {fromBook = false, updateHistory = true, exploring = false} = {}) {
     stopFlight();
     fitted = false;
     openMarker(null, false);
@@ -933,7 +1038,7 @@
         stopFlight();
         if (fromBook) selectBookMarker(marker);
         else {
-          openMarker(marker, updateHistory);
+          openMarker(marker, updateHistory, exploring);
           if (!Guide.open) $('bubbleClose').focus({preventScroll:true});
         }
       }
@@ -1018,7 +1123,7 @@
       stopFlight();
       openMarker(null);
       canvas.classList.toggle('drawing', enabled);
-      $('addPoint').disabled = $('pointEdit').disabled = enabled;
+      $('endingToggle').disabled = $('addPoint').disabled = $('pointEdit').disabled = enabled;
       if (enabled && VW <= 640) setSidebarOpen(false);
     },
     locate(points) {
@@ -1042,6 +1147,7 @@
   });
   function setPicking(enabled) {
     pickingPoint = enabled;
+    $('endingToggle').disabled = enabled;
     $('paths').inert = enabled;
     canvas.style.cursor = enabled ? 'crosshair' : '';
     $('addPoint').textContent = enabled ? Locale.t('取消选点') : Locale.t('＋ 新增自定义点位');
@@ -1209,12 +1315,13 @@
   $('sidebarControls').addEventListener('scroll', positionLayerMenu);
   const markerSearch = $('markerSearch');
   markerSearch.placeholder = Locale.t('搜索标记名称或房间坐标');
-  function locateListMarker(marker) {
+  function locateListMarker(marker, options) {
     setLayer(marker.layer, true);
     updateLayerCount();
     if (VW <= 640) setSidebarOpen(false);
-    flyToMarker(marker);
+    flyToMarker(marker, options);
   }
+  createEndingGuide({markers, markerName, paths, locateListMarker, closeLayerMenu});
   function filterMarkers() {
     const query = markerSearch.value.normalize('NFKC').trim().toLowerCase();
     if (query) closeLayerMenu();
@@ -1347,7 +1454,7 @@
   updateLayerCount();
   $('markerNames').addEventListener('change', e => { state.markerNames = e.target.checked; requestDraw(FEATURES); });
   addEventListener('keydown', e => {
-    if ($('pointDialog').open || $('pathDialog').open || $('pathDeleteDialog').open || $('noteDialog').open) return;
+    if ($('pointDialog').open || $('pathDialog').open || $('pathDeleteDialog').open || $('noteDialog').open || $('endingDialog').open) return;
     if (pickingPoint && e.key === 'Escape') { e.preventDefault(); cancelPicking(); return; }
     if (Guide.open) return;
     if (paths.editing && e.key === 'Escape') { e.preventDefault(); paths.cancel(); return; }
@@ -1376,6 +1483,7 @@
   resize();
   fit();
   function locateLinkedPage() {
+    if ($('noteDialog').open && !paths.editing) $('noteDialog').close();
     stopFlight();
     if (activeMarker) openMarker(null, false);
     const params = new URLSearchParams(location.hash.slice(1));

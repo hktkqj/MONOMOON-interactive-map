@@ -986,13 +986,13 @@ window.MONOMOON_GUIDES = {
   "marker/custom/de3c2d5ec8e5413aacb79d02c5599102": {
     "hint": "送花流程开始位置，如何能将花拿到更高处的位置？",
     "hintEn": "The flower delivery starts here. How can you get the flower up to a higher level?",
-    "walkthrough": "请从[[标记:Checkpoints%2FCheckpointSwampLaunchPadTop]]出发到达此处，期间不能触碰其他任何存档点。\n取得花朵后，从送花路径#1出发自杀，然后复活返回[[标记:Checkpoints%2FCheckpointSwampLaunchPadTop]]，然后沿送花路径#2下行，将花朵带回上层。\n",
-    "walkthroughEn": "Start at [[标记:Checkpoints%2FCheckpointSwampLaunchPadTop]] and make your way here without touching any other checkpoints.\nPick up the flower and follow Flower Delivery Route #1 and let your character die so you respawn at [[标记:Checkpoints%2FCheckpointSwampLaunchPadTop]]. From there, head down along Flower Delivery Route #2 to bring the flower back to the upper level."
+    "walkthrough": "请从[[标记:Checkpoints%2FCheckpointSwampLaunchPadTop]]出发到达此处，期间不能触碰其他任何存档点。\n取得花朵后，沿「送花路径」第 1 段前进，让角色死亡并在[[标记:Checkpoints%2FCheckpointSwampLaunchPadTop]]复活。然后沿「送花路径」第 2 段下行，将花朵带回上层。\n",
+    "walkthroughEn": "Start at [[标记:Checkpoints%2FCheckpointSwampLaunchPadTop]] and make your way here without touching any other checkpoints.\nPick up the flower, follow the first segment of the Flower Delivery Route, and let your character die so you respawn at [[标记:Checkpoints%2FCheckpointSwampLaunchPadTop]]. From there, follow the second segment down to bring the flower back to the upper level."
   },
   "path/74f3231942094b60baaec748197c79bf": {
-    "name": "送花路径 #1",
-    "nameEn": "Flower Delivery Route #1",
-    "color": "#ffce54",
+    "name": "送花路径",
+    "nameEn": "Flower Delivery Route",
+    "color": "#8eff52",
     "lines": [
       [
         [
@@ -1005,7 +1005,11 @@ window.MONOMOON_GUIDES = {
           4,
           7,
           121,
-          298
+          298,
+          {
+            "text": "将花朵保留在该房间，后续到达路径#12位置时，可以跨越房间将花朵带上去。",
+            "textEn": ""
+          }
         ],
         [
           4,
@@ -1017,22 +1021,23 @@ window.MONOMOON_GUIDES = {
           4,
           6,
           352,
-          244
+          244,
+          {
+            "text": "此处死亡后，返回 [[标记:Checkpoints%2FCheckpointSwampLaunchPadTop]] 复活。",
+            "textEn": ""
+          }
         ]
-      ]
-    ]
-  },
-  "path/7c1373fa3db44452bbe732416b2721b7": {
-    "name": "送花路径 #2",
-    "nameEn": "Flower Delivery Route #2",
-    "color": "#ffce54",
-    "lines": [
+      ],
       [
         [
           4,
           10,
           458,
-          263
+          263,
+          {
+            "text": "第一次到达：从下方水池复活\n第二次到达：从#12返回#5后，将花朵带到右侧房间，主角从左上前往[[标记:custom%2F3de3e4c88fca4fef8cc6e39fb68382b1]]，同时将花朵带到左侧通道中的[[标记:custom%2F004c1ee749394b4094d8fc1febedc8c2]]。",
+            "textEn": ""
+          }
         ],
         [
           4,
@@ -1074,34 +1079,13 @@ window.MONOMOON_GUIDES = {
           4,
           8,
           254,
-          192
+          192,
+          {
+            "text": "将#2处的花带到该房间，按照原路返回#5位置",
+            "textEn": ""
+          }
         ]
-      ]
-    ]
-  },
-  "point/3de3e4c88fca4fef8cc6e39fb68382b1": {
-    "name": "送花中继点 #1",
-    "room": [
-      4,
-      11
-    ],
-    "off": [
-      500,
-      290
-    ],
-    "nameEn": "Flower Delivery Waypoint #1"
-  },
-  "marker/custom/3de3e4c88fca4fef8cc6e39fb68382b1": {
-    "hint": "在此处将花朵送到左侧垂直通道内。**务必保持花朵激活**，然后开始送花路径#3，到达[[标记:custom%2F828d7c2b270246f6a67cb610efe734b4]]",
-    "hintEn": "Move the flower into the vertical shaft on the left. **Keep the flower active** as you follow Flower Delivery Route #3 to [[标记:custom%2F828d7c2b270246f6a67cb610efe734b4]].",
-    "walkthrough": "",
-    "walkthroughEn": ""
-  },
-  "path/c20acbb1b5ab447d9c6af3cb3fa67ec2": {
-    "name": "送花路径 #3",
-    "nameEn": "Flower Delivery Route #3",
-    "color": "#ffce54",
-    "lines": [
+      ],
       [
         [
           4,
@@ -1221,7 +1205,11 @@ window.MONOMOON_GUIDES = {
           2,
           4,
           481,
-          280
+          280,
+          {
+            "text": "通过画作传送至城堡。",
+            "textEn": ""
+          }
         ],
         [
           15,
@@ -1233,7 +1221,11 @@ window.MONOMOON_GUIDES = {
           15,
           27,
           362,
-          253
+          253,
+          {
+            "text": "传送到山脉画作位置。",
+            "textEn": ""
+          }
         ],
         [
           6,
@@ -1299,34 +1291,13 @@ window.MONOMOON_GUIDES = {
           4,
           12,
           474,
-          252
+          252,
+          {
+            "text": "到达该房间后，将[[标记:custom%2F004c1ee749394b4094d8fc1febedc8c2]]处的花朵从下方取回，然后从[[标记:custom%2F828d7c2b270246f6a67cb610efe734b4]]继续出发。",
+            "textEn": ""
+          }
         ]
-      ]
-    ]
-  },
-  "point/828d7c2b270246f6a67cb610efe734b4": {
-    "name": "送花中继点 #2",
-    "room": [
-      4,
-      12
-    ],
-    "off": [
-      333,
-      213
-    ],
-    "nameEn": "Flower Delivery Waypoint #2"
-  },
-  "marker/custom/828d7c2b270246f6a67cb610efe734b4": {
-    "hint": "从此处带着花朵出发，沿送花路径 #4行进，直至[[标记:custom%2F24bb9087fbd84921bc41ae9e29b90704]]",
-    "hintEn": "Take the flower from here and follow Flower Delivery Route #4 to [[标记:custom%2F24bb9087fbd84921bc41ae9e29b90704]].",
-    "walkthrough": "",
-    "walkthroughEn": ""
-  },
-  "path/96b131d85c114230bcc043dee6f3397f": {
-    "name": "送花路径 #4",
-    "nameEn": "Flower Delivery Route #4",
-    "color": "#ffce54",
-    "lines": [
+      ],
       [
         [
           4,
@@ -1433,6 +1404,42 @@ window.MONOMOON_GUIDES = {
       ]
     ]
   },
+  "point/3de3e4c88fca4fef8cc6e39fb68382b1": {
+    "name": "送花中继点 #1",
+    "room": [
+      4,
+      11
+    ],
+    "off": [
+      500,
+      290
+    ],
+    "nameEn": "Flower Delivery Waypoint #1"
+  },
+  "marker/custom/3de3e4c88fca4fef8cc6e39fb68382b1": {
+    "hint": "在此处将花朵送到左侧垂直通道内[[标记:custom%2F004c1ee749394b4094d8fc1febedc8c2]]。**务必保持花朵激活**，然后沿「送花路径」第 3 段前往[[标记:custom%2F828d7c2b270246f6a67cb610efe734b4]]\n",
+    "hintEn": "Move the flower into the vertical shaft on the left. **Keep the flower active** as you follow the third segment of the Flower Delivery Route to [[标记:custom%2F828d7c2b270246f6a67cb610efe734b4]].",
+    "walkthrough": "",
+    "walkthroughEn": ""
+  },
+  "point/828d7c2b270246f6a67cb610efe734b4": {
+    "name": "送花中继点 #2",
+    "room": [
+      4,
+      12
+    ],
+    "off": [
+      333,
+      213
+    ],
+    "nameEn": "Flower Delivery Waypoint #2"
+  },
+  "marker/custom/828d7c2b270246f6a67cb610efe734b4": {
+    "hint": "从此处带着花朵出发，沿「送花路径」第 4 段行进，直至[[标记:custom%2F24bb9087fbd84921bc41ae9e29b90704]]",
+    "hintEn": "Take the flower from here and follow the fourth segment of the Flower Delivery Route to [[标记:custom%2F24bb9087fbd84921bc41ae9e29b90704]].",
+    "walkthrough": "",
+    "walkthroughEn": ""
+  },
   "marker/Areas/SwampArea/SwampKnowledgeChamberPillar": {
     "hint": "需要完成送花任务才能到达。",
     "hintEn": "Complete the flower delivery to reach this pillar.",
@@ -1442,7 +1449,7 @@ window.MONOMOON_GUIDES = {
   "path/cc92091134ea415c802d130ce70b9ec2": {
     "name": "沙漏奖杯路径",
     "nameEn": "Hourglass Trophy Route",
-    "color": "#ffce54",
+    "color": "#ff582e",
     "lines": [
       [
         [
@@ -1515,7 +1522,11 @@ window.MONOMOON_GUIDES = {
           11,
           6,
           322,
-          256
+          256,
+          {
+            "text": "通过画作传送到城堡。",
+            "textEn": ""
+          }
         ],
         [
           15,
@@ -1527,7 +1538,11 @@ window.MONOMOON_GUIDES = {
           17,
           27,
           366,
-          253
+          253,
+          {
+            "text": "传送到城镇画作位置。",
+            "textEn": ""
+          }
         ],
         [
           27,
@@ -1593,9 +1608,9 @@ window.MONOMOON_GUIDES = {
     ]
   },
   "path/68b015074e164cc3a7f12c6748c28305": {
-    "name": "方块移动路径",
+    "name": "探求者谜题#1 路径",
     "nameEn": "Block Movement Route",
-    "color": "#ffce54",
+    "color": "#ba52ff",
     "lines": [
       [
         [
@@ -1632,7 +1647,11 @@ window.MONOMOON_GUIDES = {
           3,
           17,
           128,
-          53
+          53,
+          {
+            "text": "在此处乘坐方块，提前到达[[标记:Areas%2FCliffsArea%2FBreakableTundraSnowTiles%40-133%2C-59]]上方的平台。",
+            "textEn": ""
+          }
         ],
         [
           3,
@@ -1668,7 +1687,11 @@ window.MONOMOON_GUIDES = {
           3,
           18,
           606,
-          287
+          287,
+          {
+            "text": "请利用[[标记:custom%2F96c1cf7ee271437ab67052c47a6be56c]]激活右侧房间墙壁，从而使方块能够向上调整。",
+            "textEn": ""
+          }
         ],
         [
           3,
@@ -1680,7 +1703,11 @@ window.MONOMOON_GUIDES = {
           3,
           18,
           375,
-          240
+          240,
+          {
+            "text": "从[[标记:Areas%2FCliffsArea%2FBreakableTundraSnowTiles%40-133%2C-59]]上方平台跳跃到方块上乘坐，到达 #17 的缺口处。",
+            "textEn": ""
+          }
         ],
         [
           3,
@@ -1751,63 +1778,6 @@ window.MONOMOON_GUIDES = {
     ],
     "nameEn": "Seeker Puzzle #3"
   },
-  "path/e5bf38d398d54d73ab481ae8a7adc52a": {
-    "name": "星座一笔画",
-    "nameEn": "One-Stroke Constellation",
-    "color": "#ffce54",
-    "lines": [
-      [
-        [
-          28,
-          14,
-          399,
-          189
-        ],
-        [
-          28,
-          14,
-          458,
-          269
-        ],
-        [
-          28,
-          14,
-          473,
-          196
-        ],
-        [
-          28,
-          14,
-          366,
-          208
-        ],
-        [
-          28,
-          14,
-          396,
-          274
-        ],
-        [
-          28,
-          14,
-          432,
-          189
-        ],
-        [
-          28,
-          14,
-          413,
-          173
-        ],
-        [
-          28,
-          14,
-          399,
-          188
-        ]
-      ]
-    ]
-  },
   "marker/custom/8920258ee5af413b8e009a26e757f3de": {
     "hint": "参照 [[标记:custom%2F26300cd4da134405b7dc24833ed9a0fa]]。但是如何才能让方块停留在屏幕内？",
     "hintEn": "Start at [[标记:custom%2F26300cd4da134405b7dc24833ed9a0fa]]. How can you keep the block from moving off the screen?",
@@ -1817,14 +1787,18 @@ window.MONOMOON_GUIDES = {
   "path/d0f4f5903ae44380bf335bf1b928435e": {
     "name": "解锁移动方块路径",
     "nameEn": "Route to Unlock the Movable Block",
-    "color": "#ffce54",
+    "color": "#52a5ff",
     "lines": [
       [
         [
           2,
           14,
           597,
-          44
+          44,
+          {
+            "text": "从此处出发，利用[[标记:custom%2Fce0177e104b841718239061b053b55e6]]向下滚动，破坏[[标记:TileMaps%2FBreakableTiles%40-243%2C-27]]。",
+            "textEn": ""
+          }
         ],
         [
           3,
@@ -1854,7 +1828,11 @@ window.MONOMOON_GUIDES = {
           4,
           14,
           389,
-          38
+          38,
+          {
+            "text": "再次利用[[标记:custom%2Fce0177e104b841718239061b053b55e6]]，向左滚动破坏 [[标记:TileMaps%2FBreakableTiles%40-238%2C-40]]。",
+            "textEn": ""
+          }
         ],
         [
           4,
@@ -1872,7 +1850,11 @@ window.MONOMOON_GUIDES = {
           4,
           14,
           50,
-          78
+          78,
+          {
+            "text": "从此处向右滚动，破坏[[标记:Areas%2FCliffsArea%2FBreakableTundraSnowTiles%40-101%2C-15]]。（需要激活下方漂浮月亮）",
+            "textEn": ""
+          }
         ],
         [
           4,
@@ -1884,7 +1866,11 @@ window.MONOMOON_GUIDES = {
           4,
           14,
           625,
-          268
+          268,
+          {
+            "text": "破坏此处后返回 #9，重新开始滚动，利用漂浮效果向右上破坏[[标记:Areas%2FCliffsArea%2FBreakableTundraSnowTiles%40-87%2C-22]]。",
+            "textEn": ""
+          }
         ],
         [
           5,
@@ -1922,13 +1908,13 @@ window.MONOMOON_GUIDES = {
   "marker/Areas/ForestArea/ForestKnowledgeChamberPillar": {
     "hint": "需要破坏四周的荆棘，才能到达此处。为此，你需要从[[标记:Mechanisms%2FTorchPillars%2FPillarForest]] 处传火。\n[[标记:TileMaps%2FThornTiles%40707%2C-110]] 为什么延伸到了下面的房间？",
     "hintEn": "To reach this pillar, you’ll need to clear the surrounding thorns. Bring the flame from [[标记:Mechanisms%2FTorchPillars%2FPillarForest]] to burn them away.\nWhy do the [[标记:TileMaps%2FThornTiles%40707%2C-110]] extend into the room below?",
-    "walkthrough": "",
+    "walkthrough": "参照 [[标记:Mechanisms%2FTorchPillars%2FPillarForest]] 处的传火路径及其前置。",
     "walkthroughEn": ""
   },
   "path/02d85d1f14874a03922f6b656d7aef6b": {
     "name": "传火路径",
     "nameEn": "Flame Relay Route",
-    "color": "#ffce54",
+    "color": "#ff5252",
     "lines": [
       [
         [
@@ -1989,13 +1975,21 @@ window.MONOMOON_GUIDES = {
           22,
           17,
           422,
-          203
+          203,
+          {
+            "text": "在此处，吸引穿山甲走到平台下方将主角砸死，主角复活后将返回 [[标记:Checkpoints%2FCheckpointForestNearMossloth]]。",
+            "textEn": ""
+          }
         ],
         [
           24,
           17,
           90,
-          123
+          123,
+          {
+            "text": "先前往左侧房间，将隔壁的红月带回",
+            "textEn": ""
+          }
         ],
         [
           24,
@@ -2055,7 +2049,11 @@ window.MONOMOON_GUIDES = {
           25,
           17,
           502,
-          39
+          39,
+          {
+            "text": "需要利用 [[标记:custom%2Fce0177e104b841718239061b053b55e6]] 和 [[标记:custom%2Ff11552d6d41e44a9b8145c8e3c71f3b0]]，向右滚动跨过水池。",
+            "textEn": ""
+          }
         ],
         [
           25,
@@ -2091,13 +2089,921 @@ window.MONOMOON_GUIDES = {
           27,
           17,
           114,
-          118
+          118,
+          {
+            "text": "到达房间后立刻用红月点燃 [[标记:TileMaps%2FThornTiles%40707%2C-110]]。",
+            "textEn": ""
+          }
         ],
         [
           27,
           17,
           443,
           7
+        ]
+      ]
+    ]
+  },
+  "marker/Mechanisms/TorchPillars/PillarForest": {
+    "hint": "该房间在解决迷雾后解锁，红色火焰点燃后火柱会自动点亮。",
+    "hintEn": "",
+    "walkthrough": "",
+    "walkthroughEn": ""
+  },
+  "point/004c1ee749394b4094d8fc1febedc8c2": {
+    "name": "花朵保持位置",
+    "room": [
+      4,
+      11
+    ],
+    "off": [
+      340,
+      175
+    ]
+  },
+  "marker/custom/0ab12f30593245559164bb87a3017b3c": {
+    "hint": "寻找一条能够保持拉杆激活，并前往[[标记:Items%2FCollectableRelics%2FCollectableTrophyHourglass]]位置的路径。",
+    "hintEn": "",
+    "walkthrough": "参见[[标记:custom%2F4cd6a9159c074549832487e874656762]]。",
+    "walkthroughEn": ""
+  },
+  "marker/custom/4cd6a9159c074549832487e874656762": {
+    "hint": "从此处激活[[标记:custom%2F0ab12f30593245559164bb87a3017b3c]]，然后沿着沙漏奖杯路径出发。",
+    "hintEn": "",
+    "walkthrough": "",
+    "walkthroughEn": ""
+  },
+  "path/d964bbd56b1b46afa6d4542d59887e12": {
+    "name": "传火前置",
+    "nameEn": "",
+    "color": "#fff952",
+    "lines": [
+      [
+        [
+          24,
+          17,
+          88,
+          124,
+          {
+            "text": "为了完成传火任务，需要从[[标记:Checkpoints%2FCheckpointForestNearMossloth]] 出发，沿前置路线到达[[标记:Mechanisms%2FTorchPillars%2FPillarForest]] 位置，期间不能触碰沿路其他存档点。",
+            "textEn": ""
+          }
+        ],
+        [
+          23,
+          17,
+          634,
+          122
+        ],
+        [
+          23,
+          17,
+          484,
+          271
+        ],
+        [
+          24,
+          17,
+          30,
+          280
+        ],
+        [
+          24,
+          16,
+          148,
+          48
+        ],
+        [
+          24,
+          16,
+          6,
+          114
+        ],
+        [
+          23,
+          16,
+          281,
+          208
+        ],
+        [
+          22,
+          16,
+          310,
+          221,
+          {
+            "text": "务必跳跃躲开下方存档点。",
+            "textEn": ""
+          }
+        ],
+        [
+          22,
+          16,
+          235,
+          190
+        ],
+        [
+          22,
+          16,
+          104,
+          252
+        ],
+        [
+          21,
+          16,
+          441,
+          241
+        ],
+        [
+          21,
+          15,
+          291,
+          37
+        ],
+        [
+          21,
+          15,
+          180,
+          33
+        ],
+        [
+          21,
+          15,
+          182,
+          257
+        ],
+        [
+          22,
+          14,
+          27,
+          232,
+          {
+            "text": "躲开下方存档点。",
+            "textEn": ""
+          }
+        ],
+        [
+          22,
+          14,
+          137,
+          191
+        ],
+        [
+          22,
+          14,
+          295,
+          235
+        ],
+        [
+          22,
+          14,
+          406,
+          230
+        ],
+        [
+          22,
+          14,
+          406,
+          11
+        ],
+        [
+          22,
+          15,
+          328,
+          288
+        ],
+        [
+          22,
+          15,
+          364,
+          239
+        ],
+        [
+          22,
+          15,
+          493,
+          233
+        ],
+        [
+          22,
+          15,
+          550,
+          140
+        ],
+        [
+          22,
+          15,
+          464,
+          79
+        ],
+        [
+          22,
+          15,
+          375,
+          70,
+          {
+            "text": "从[[标记:custom%2F9de0310ce64941ca917130ad2ec04a23]]开始，到达左侧松果房间。",
+            "textEn": ""
+          }
+        ],
+        [
+          22,
+          15,
+          211,
+          234
+        ],
+        [
+          22,
+          15,
+          139,
+          232
+        ],
+        [
+          22,
+          15,
+          167,
+          145
+        ],
+        [
+          21,
+          15,
+          604,
+          144,
+          {
+            "text": "乘坐松果出发。",
+            "textEn": ""
+          }
+        ],
+        [
+          22,
+          15,
+          123,
+          111
+        ],
+        [
+          22,
+          14,
+          127,
+          108
+        ],
+        [
+          21,
+          14,
+          293,
+          119
+        ],
+        [
+          21,
+          15,
+          301,
+          178
+        ],
+        [
+          21,
+          15,
+          130,
+          171
+        ],
+        [
+          21,
+          17,
+          135,
+          130
+        ],
+        [
+          21,
+          17,
+          541,
+          48
+        ],
+        [
+          22,
+          17,
+          71,
+          47
+        ],
+        [
+          22,
+          17,
+          228,
+          172
+        ],
+        [
+          22,
+          17,
+          469,
+          182
+        ],
+        [
+          22,
+          17,
+          469,
+          76
+        ],
+        [
+          22,
+          17,
+          335,
+          76
+        ],
+        [
+          22,
+          18,
+          209,
+          275
+        ],
+        [
+          23,
+          18,
+          323,
+          271,
+          {
+            "text": "到达此处时，务必确认没有激活沿路的存档点。",
+            "textEn": ""
+          }
+        ]
+      ]
+    ]
+  },
+  "marker/custom/78cceea5871c46428fe361a8e1d68b2c": {
+    "hint": "如何跨越较大的水域？需要寻找一处合适的起始点。",
+    "hintEn": "",
+    "walkthrough": "利用[[标记:custom%2Ff11552d6d41e44a9b8145c8e3c71f3b0]]，沿探求者谜题路径出发，滚动到此处。（具体操作见路径评论）",
+    "walkthroughEn": ""
+  },
+  "path/b1255d6f6c48415bab0d0cb0ce021c3c": {
+    "name": "探求者谜题#2 路径",
+    "nameEn": "",
+    "color": "#52abff",
+    "lines": [
+      [
+        [
+          6,
+          4,
+          231,
+          106
+        ],
+        [
+          6,
+          4,
+          70,
+          249
+        ],
+        [
+          5,
+          4,
+          51,
+          237
+        ],
+        [
+          4,
+          4,
+          577,
+          141,
+          {
+            "text": "滚动进入该房间后，立刻操作降下升降板，才能沿上层滚动。",
+            "textEn": ""
+          }
+        ],
+        [
+          4,
+          4,
+          432,
+          138
+        ],
+        [
+          4,
+          4,
+          197,
+          167
+        ],
+        [
+          4,
+          4,
+          71,
+          49
+        ],
+        [
+          3,
+          4,
+          353,
+          42
+        ],
+        [
+          2,
+          4,
+          194,
+          241
+        ],
+        [
+          1,
+          4,
+          419,
+          228
+        ],
+        [
+          1,
+          4,
+          189,
+          302
+        ],
+        [
+          0,
+          4,
+          226,
+          303
+        ],
+        [
+          0,
+          4,
+          171,
+          227
+        ],
+        [
+          0,
+          4,
+          284,
+          191
+        ]
+      ]
+    ]
+  },
+  "marker/custom/a15fc76312be416f92cb4c44de33bfd6": {
+    "hint": "需要合理利用[[标记:custom%2F96c1cf7ee271437ab67052c47a6be56c]]机制。",
+    "hintEn": "",
+    "walkthrough": "在取得 [[标记:Items%2FCollectables%2FCollectableOrb13]] 的路径中，乘坐左侧升降板上升过程中，进入房间后立刻激活地图实体墙壁，并离开升降板（如果操作慢会导致被限制在光球区域内）然后向右到达谜题房间。",
+    "walkthroughEn": ""
+  },
+  "point/954725c1f5864349ad3a64410ba46507": {
+    "name": "进入城镇",
+    "room": [
+      26,
+      9
+    ],
+    "off": [
+      452,
+      216
+    ]
+  },
+  "marker/custom/954725c1f5864349ad3a64410ba46507": {
+    "hint": "仔细观察 [[书页:17]] ，你已经掌握了进入城镇的方法。",
+    "hintEn": "",
+    "walkthrough": "取对应形状的地图标记，关闭地图后会变大。将其嵌入大门前的凹槽中。",
+    "walkthroughEn": ""
+  },
+  "point/b9d0206bc43e4ff699af592203c0fafe": {
+    "name": "森林中的龙",
+    "room": [
+      22,
+      18
+    ],
+    "off": [
+      538,
+      249
+    ]
+  },
+  "marker/custom/b9d0206bc43e4ff699af592203c0fafe": {
+    "hint": "想要到达龙房间，需要通过一片充满迷雾的森林。先查看[[书页:21]]，该如何选择正确的路径？各个方向出口的石头照亮会有什么图案？",
+    "hintEn": "",
+    "walkthrough": "森林房间中会有一些独立的平台，必定有一个出口的石头照亮后的图案与平台形状一致，每次选择一致的出口离开。",
+    "walkthroughEn": ""
+  },
+  "point/4f9ca793945b4db582ae2c3c52d768a5": {
+    "name": "贝壳中的龙",
+    "room": [
+      1,
+      4
+    ],
+    "off": [
+      465,
+      261
+    ]
+  },
+  "marker/custom/4f9ca793945b4db582ae2c3c52d768a5": {
+    "hint": "第 [[书页:19]] 中记载了竖琴的使用方法，以及石碑的还原方法。试着还原水下的石碑残骸。",
+    "hintEn": "",
+    "walkthrough": "按照如下顺序弹奏竖琴：\nS | |\n| W |\nD | |\nW | |\n| | D\n| A |\n| W |\nS | |",
+    "walkthroughEn": ""
+  },
+  "point/bd6e6e578c6747ef8aef71c0834eb802": {
+    "name": "高塔上的龙",
+    "room": [
+      10,
+      17
+    ],
+    "off": [
+      242,
+      230
+    ]
+  },
+  "marker/custom/bd6e6e578c6747ef8aef71c0834eb802": {
+    "hint": "需要破解电梯的使用方式才能到达此处。先仔细阅读 [[书页:23]]。",
+    "hintEn": "",
+    "walkthrough": "参照 [[标记:custom%2F3756f2f001ad45e491ec7e34c0097a91]]。",
+    "walkthroughEn": ""
+  },
+  "point/a7d687ded8504f129cdaa20fdc4a8bdc": {
+    "name": "电梯维修入口",
+    "room": [
+      10,
+      7
+    ],
+    "off": [
+      182,
+      283
+    ]
+  },
+  "point/3756f2f001ad45e491ec7e34c0097a91": {
+    "name": "激活电梯",
+    "room": [
+      10,
+      27
+    ],
+    "off": [
+      424,
+      253
+    ]
+  },
+  "marker/custom/a7d687ded8504f129cdaa20fdc4a8bdc": {
+    "hint": "参照 [[标记:custom%2F3756f2f001ad45e491ec7e34c0097a91]]。",
+    "hintEn": "",
+    "walkthrough": "",
+    "walkthroughEn": ""
+  },
+  "marker/custom/3756f2f001ad45e491ec7e34c0097a91": {
+    "hint": "该如何理解 [[书页:23]] 中的内容？",
+    "hintEn": "",
+    "walkthrough": "[[书页:23]] 的解析中，说明了如何激活不同区域的电梯。\n\n在使用地图定位时，前两位和后两位分别是横坐标、纵坐标。而电梯是垂直结构，因此横坐标已经确定，只需要输入纵坐标即可定位电梯房间。\n\n游戏内使用的数字，均可以在电梯房的米形方格中绘制。\n\n需要填入四个区域的纵坐标来激活对应位置的电梯：||矿井 02、地下 07、城堡 13、高塔 16||",
+    "walkthroughEn": ""
+  },
+  "page/23": {
+    "analysis": "在使用地图定位时，前两位和后两位分别是横坐标、纵坐标。而电梯是垂直结构，因此横坐标已经确定，只需要输入纵坐标即可定位电梯房间。\n\n游戏内使用的数字，均可以在电梯房的米形方格中绘制。\n\n需要填入四个区域的纵坐标来激活对应位置的电梯：||矿井 02、地下 07、城堡 13、高塔 16||\n\n||使用红色月亮点亮书页又会发生说明？||",
+    "analysisEn": ""
+  },
+  "page/24": {
+    "analysis": "本页对应了 （17，9）房间。想办法同时激活[[标记:Mechanisms%2FChestDoorPageTriggerPlate1]]、[[标记:Mechanisms%2FChestDoorPageTriggerPlate2]]。\n||左侧压力板可以使用（14，10）房间中的箱子压住，右侧压力板需要主角从右侧房间滚动到达该平台||",
+    "analysisEn": ""
+  },
+  "page/26": {
+    "analysis": "||做不再有梦|| 书中的地点对应了[[标记:Areas%2FCatacombsArea%2FCatacombsTombsPuzzle%2FAltar%2FAltarBed]]，你需要在这里睡一觉。\n||使用[[标记:custom%2F28c23a35061b447a9de56a8d054f1dec]]，或者干脆挂机一段时间||",
+    "analysisEn": ""
+  },
+  "marker/Areas/CatacombsArea/CatacombsTombsPuzzle/Altar/AltarBed": {
+    "hint": "不管怎么样睡着就好。",
+    "hintEn": "",
+    "walkthrough": "利用 [[标记:custom%2F28c23a35061b447a9de56a8d054f1dec]] 或者长时间挂机，使主角在此处睡着。即可取得[[书页:26]]的宝箱。",
+    "walkthroughEn": ""
+  },
+  "point/0883d570514a419cbaa24056697c2b61": {
+    "name": "书页宝箱",
+    "room": [
+      27,
+      7
+    ],
+    "off": [
+      401,
+      207
+    ]
+  },
+  "marker/custom/0883d570514a419cbaa24056697c2b61": {
+    "hint": "此处内容对应了 [[书页:27]] 的指引。装置四周的图案是不是在哪里见过？",
+    "hintEn": "",
+    "walkthrough": "参照 [[书页:27]] 的解析。",
+    "walkthroughEn": ""
+  },
+  "page/27": {
+    "analysis": "此处对应了 [[标记:custom%2F0883d570514a419cbaa24056697c2b61]] 的装置。你需要将手上的地图标记，放到对应的位置上。根据书页内容，从下到上、从左到右编号依次为1、2、3.....，共有18个方格。\n参照 [[书页:3]]、[[书页:7]]、[[书页:11]]、[[书页:16]]、[[书页:29]] 中带有相同边框的数字图案，将地图标记放到 ||3、5、9、12、14|| 的位置上。",
+    "analysisEn": ""
+  },
+  "page/29": {
+    "analysis": "分别指示了四个喷泉谜题、四个祭坛谜题、四个书页宝箱的进度。\n||完成谜题后，前往[[标记:Areas%2FSkyRuinsArea%2FSkyShrine%2FCollectableTrophy]]处，绘制皇冠完成一个结局。||",
+    "analysisEn": ""
+  },
+  "page/30": {
+    "analysis": "指示了七个奖杯的情况。||皇冠需要完成先前的四个书页宝箱后解锁||",
+    "analysisEn": ""
+  },
+  "path/ca71547243df4ec499eae4aa7a1bcc36": {
+    "name": "土层破坏路线 #1",
+    "nameEn": "",
+    "color": "#5a3411",
+    "lines": [
+      [
+        [
+          8,
+          3,
+          32,
+          264
+        ],
+        [
+          8,
+          2,
+          317,
+          158
+        ],
+        [
+          8,
+          2,
+          412,
+          154
+        ],
+        [
+          8,
+          2,
+          522,
+          250
+        ],
+        [
+          9,
+          2,
+          213,
+          247,
+          {
+            "text": "利用蘑菇进行反弹",
+            "textEn": ""
+          }
+        ],
+        [
+          9,
+          2,
+          216,
+          271
+        ],
+        [
+          8,
+          2,
+          218,
+          296,
+          {
+            "text": "利用蘑菇进行反弹",
+            "textEn": ""
+          }
+        ],
+        [
+          8,
+          1,
+          492,
+          111,
+          {
+            "text": "利用蘑菇进行反弹",
+            "textEn": ""
+          }
+        ],
+        [
+          8,
+          1,
+          133,
+          239,
+          {
+            "text": "利用蘑菇进行反弹",
+            "textEn": ""
+          }
+        ],
+        [
+          8,
+          1,
+          568,
+          240
+        ]
+      ]
+    ]
+  },
+  "path/6f62be6c3ee74058a14ebc8ce1657eaf": {
+    "name": "土层破坏路线 #2",
+    "nameEn": "",
+    "color": "#ffce54",
+    "lines": [
+      [
+        [
+          8,
+          3,
+          21,
+          260
+        ],
+        [
+          8,
+          2,
+          323,
+          166
+        ],
+        [
+          8,
+          2,
+          496,
+          166
+        ],
+        [
+          8,
+          2,
+          595,
+          253,
+          {
+            "text": "提前升起蘑菇，不要反弹",
+            "textEn": ""
+          }
+        ],
+        [
+          9,
+          2,
+          305,
+          251
+        ],
+        [
+          9,
+          2,
+          367,
+          205
+        ],
+        [
+          11,
+          2,
+          165,
+          177,
+          {
+            "text": "到达房间后立刻激活矿车，将主角向上托起",
+            "textEn": ""
+          }
+        ],
+        [
+          11,
+          2,
+          369,
+          146
+        ]
+      ]
+    ]
+  },
+  "path/36bd752fb3e244eda1731c88567c808d": {
+    "name": "土层破坏路线 #3",
+    "nameEn": "",
+    "color": "#ffce54",
+    "lines": [
+      [
+        [
+          11,
+          3,
+          619,
+          41,
+          {
+            "text": "利用 [[标记:custom%2Fce0177e104b841718239061b053b55e6]]，从短斜坡开始滚动。",
+            "textEn": ""
+          }
+        ],
+        [
+          11,
+          3,
+          507,
+          141
+        ],
+        [
+          11,
+          3,
+          361,
+          234,
+          {
+            "text": "需要提前升起下方房间的矿车。",
+            "textEn": ""
+          }
+        ],
+        [
+          10,
+          3,
+          599,
+          241
+        ],
+        [
+          10,
+          3,
+          174,
+          177,
+          {
+            "text": "利用蘑菇进行反弹。",
+            "textEn": ""
+          }
+        ],
+        [
+          10,
+          3,
+          337,
+          173
+        ],
+        [
+          11,
+          3,
+          559,
+          266
+        ]
+      ]
+    ]
+  },
+  "marker/Items/Collectables/CollectableOrb13": {
+    "hint": "从矿车的房间可以看到城镇高塔的升降板开关，该如何利用这一机制将自己带到高处？",
+    "hintEn": "",
+    "walkthrough": "参照光球路线。",
+    "walkthroughEn": ""
+  },
+  "path/22b9bb02bc674f3696f5959347836c67": {
+    "name": "光球路线",
+    "nameEn": "",
+    "color": "#a33900",
+    "lines": [
+      [
+        [
+          28,
+          12,
+          102,
+          99,
+          {
+            "text": "在此处激活 #11 位置的升降板后，立刻传送至[[标记:Checkpoints%2FCheckpointEngineerTower]]",
+            "textEn": ""
+          }
+        ],
+        [
+          30,
+          -1,
+          357,
+          310
+        ],
+        [
+          30,
+          -1,
+          399,
+          307
+        ],
+        [
+          30,
+          -2,
+          518,
+          74
+        ],
+        [
+          30,
+          -2,
+          569,
+          75
+        ],
+        [
+          30,
+          -2,
+          572,
+          221
+        ],
+        [
+          30,
+          -2,
+          83,
+          293,
+          {
+            "text": "通过门离开房间，到达城镇高塔第二层。",
+            "textEn": ""
+          }
+        ],
+        [
+          28,
+          11,
+          128,
+          298
+        ],
+        [
+          28,
+          11,
+          233,
+          269,
+          {
+            "text": "如果操作够快，此时升降板应该刚好到达平台附近。",
+            "textEn": ""
+          }
+        ],
+        [
+          28,
+          11,
+          314,
+          269
+        ],
+        [
+          28,
+          11,
+          314,
+          10,
+          {
+            "text": "向上跳跃，可以激活光球附近的升降板开关。",
+            "textEn": ""
+          }
+        ],
+        [
+          28,
+          11,
+          55,
+          284,
+          {
+            "text": "乘坐升降板上升到达光球。",
+            "textEn": ""
+          }
+        ],
+        [
+          28,
+          12,
+          50,
+          239
         ]
       ]
     ]

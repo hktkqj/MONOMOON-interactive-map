@@ -27,6 +27,7 @@ def release_files():
     names = [
         "index.html", "guides/guide.css", "guides/guide.js", "guides/locale.js",
         "interactive/layout.js", "interactive/markers.js", "interactive/paths.js",
+        "interactive/endings.js", "interactive/orb-dial.webp",
         "book_pages/catalog.js", "book_pages/illustrations/single-page.png",
     ]
     for pattern in ("interactive/icons/*.png", "interactive/tiles/**/*.png", "book_pages/*.png"):

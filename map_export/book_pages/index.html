@@ -315,9 +315,14 @@
     }
   });
   function readPageLink() {
-    const number = Number(new URLSearchParams(location.hash.slice(1)).get('page'));
-    selectPage(Number.isInteger(number) && number >= 1 && number <= pages.length ? number - 1 : 0);
-    if (history.state?.guidePage === current + 1) Guide.page(current + 1);
+    const params = new URLSearchParams(location.hash.slice(1));
+    const number = Number(params.get('page'));
+    const valid = Number.isInteger(number) && number >= 1 && number <= pages.length;
+    selectPage(valid ? number - 1 : 0);
+    if (valid && params.get('notes') === '1') {
+      history.replaceState(null, '', '#page=' + number);
+      Guide.page(number);
+    } else if (history.state?.guidePage === current + 1) Guide.page(current + 1);
   }
   addEventListener('hashchange', readPageLink);
   readPageLink();

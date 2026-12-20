@@ -175,6 +175,36 @@
     if (!blob) throw Error(Locale.t('图片解码失败'));
     return (await post('image', token, blob, 'image/png')).name;
   }
+  function referencePickers(insert) {
+    const page = make('select');
+    page.setAttribute('aria-label',Locale.t('引用书页'));
+    page.add(new Option(Locale.t('引用书页…'),''));
+    for (let n=1;n<=30;n++) page.add(new Option(Locale.page(n),n));
+    page.onchange = () => { if (page.value) insert('[[书页:'+page.value+']]'); page.value=''; };
+    const picker = make('select');
+    picker.setAttribute('aria-label',Locale.t('引用地图标记'));
+    picker.add(new Option(Locale.t('引用标记…'),''));
+    for (const category of [...(window.MARKERS?.categories || []), {key:'custom', name:Locale.t('自定义点位')}]) {
+      const entries = [...markerIndex.values()].filter(marker => marker.k === category.key)
+        .sort((first, second) => markerLabel(first).localeCompare(markerLabel(second),Locale.language,{numeric:true}));
+      if (!entries.length) continue;
+      const group = make('optgroup');
+      group.label = Locale.t(category.name);
+      entries.forEach((marker,index) => {
+        let label = markerLabel(marker);
+        if ([entries[index-1],entries[index+1]].some(other => other && markerLabel(other) === label)) {
+          label += ' · '+Locale.t('房间内')+' '+marker.off.map(Math.round).join(', ')+' px';
+        }
+        group.append(new Option(label,marker.noteKey));
+      });
+      picker.append(group);
+    }
+    picker.onchange = () => {
+      if (picker.value) insert('[[标记:'+encodeURIComponent(picker.value)+']]');
+      picker.value='';
+    };
+    return [page, picker];
+  }
   function edit(target, token, section, status) {
     const fields = target.type === 'page' ? [['analysis',Locale.t('书页解析')]] :
       [['hint',Locale.t('一级提示 · 只写观察线索，不透露所需能力、答案或剧情')],['walkthrough',Locale.t('二级攻略 · 完整流程')]];
@@ -208,33 +238,6 @@
         input.focus(); changed();
       }
       const selection = () => input.value.slice(input.selectionStart,input.selectionEnd) || Locale.t('文字');
-      const page = make('select');
-      page.setAttribute('aria-label',Locale.t('引用书页'));
-      page.add(new Option(Locale.t('引用书页…'),''));
-      for (let n=1;n<=30;n++) page.add(new Option(Locale.page(n),n));
-      page.onchange = () => { if (page.value) insert('[[书页:'+page.value+']]'); page.value=''; };
-      const picker = make('select');
-      picker.setAttribute('aria-label',Locale.t('引用地图标记'));
-      picker.add(new Option(Locale.t('引用标记…'),''));
-      for (const category of [...(window.MARKERS?.categories || []), {key:'custom', name:Locale.t('自定义点位')}]) {
-        const entries = [...markerIndex.values()].filter(marker => marker.k === category.key)
-          .sort((first, second) => markerLabel(first).localeCompare(markerLabel(second),Locale.language,{numeric:true}));
-        if (!entries.length) continue;
-        const group = make('optgroup');
-        group.label = Locale.t(category.name);
-        entries.forEach((marker,index) => {
-          let label = markerLabel(marker);
-          if ([entries[index-1],entries[index+1]].some(other => other && markerLabel(other) === label)) {
-            label += ' · '+Locale.t('房间内')+' '+marker.off.map(Math.round).join(', ')+' px';
-          }
-          group.append(new Option(label,marker.noteKey));
-        });
-        picker.append(group);
-      }
-      picker.onchange = () => {
-        if (picker.value) insert('[[标记:'+encodeURIComponent(picker.value)+']]');
-        picker.value='';
-      };
       const file = make('input');
       file.type='file'; file.accept='image/png,image/jpeg,image/webp'; file.hidden=true;
       file.onchange = async () => {
@@ -247,7 +250,7 @@
         finally { form.disabled=false; file.value=''; }
       };
       tools.append(button(Locale.t('加粗'),()=>insert('**'+selection()+'**')),button(Locale.t('剧透遮罩'),()=>insert('||'+selection()+'||')),
-        button(Locale.t('插入图片'),()=>file.click()),file,page,picker);
+        button(Locale.t('插入图片'),()=>file.click()),file,...referencePickers(insert));
       form.append(caption,tools,input);
     }
     const publish = button(Locale.t('发布'),async()=>{
@@ -306,6 +309,8 @@
     });
   }
   window.Guide = {
+    renderBody: body,
+    referencePickers,
     customPoints,
     displayName,
     resolveMarkerKey,
