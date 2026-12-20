@@ -3007,5 +3007,29 @@ window.MONOMOON_GUIDES = {
         ]
       ]
     ]
+  },
+  "marker/Constellations/BigTelescope": {
+    "hint": "![狼星座原图](images/f7059ed8973c31855e41d576c0b3f2489b271efbe2d5e658d360226491e53817.png)",
+    "walkthrough": "![狼星座点亮顺序](images/62a30d58c923922dce6981f6c5b9b374f46cefc8ffcef3c34c7b22e09cd03adf.png)",
+    "hintEn": "![Wolf constellation original view](images/f7059ed8973c31855e41d576c0b3f2489b271efbe2d5e658d360226491e53817.png)",
+    "walkthroughEn": "![Wolf constellation lighting order](images/62a30d58c923922dce6981f6c5b9b374f46cefc8ffcef3c34c7b22e09cd03adf.png)"
+  },
+  "marker/Constellations/FishTelescope3": {
+    "hint": "![鱼星座原图](images/f4290d300794e54f7e235ab24fe7316f221bc5a4c22bc5d75867ec92f2415be3.png)",
+    "walkthrough": "![鱼星座点亮顺序](images/87b7d67c6a3c903550ee00dcfafbf9c21d2056260043ae3dd5e0ed54841ec2b2.png)",
+    "hintEn": "![Fish constellation original view](images/f4290d300794e54f7e235ab24fe7316f221bc5a4c22bc5d75867ec92f2415be3.png)",
+    "walkthroughEn": "![Fish constellation lighting order](images/87b7d67c6a3c903550ee00dcfafbf9c21d2056260043ae3dd5e0ed54841ec2b2.png)"
+  },
+  "marker/Constellations/RabbitTelescope2": {
+    "hint": "![兔星座原图](images/7522d1cd5dcd11aa385d9d82b867dd27d9ba7341ff1e0907b2d77a7ac4db1eb2.png)",
+    "walkthrough": "![兔星座点亮顺序](images/1e5e45d5e5a23be02ba706a00a883488b05400e26e36ea1fb9473ab44d7ab986.png)",
+    "hintEn": "![Rabbit constellation original view](images/7522d1cd5dcd11aa385d9d82b867dd27d9ba7341ff1e0907b2d77a7ac4db1eb2.png)",
+    "walkthroughEn": "![Rabbit constellation lighting order](images/1e5e45d5e5a23be02ba706a00a883488b05400e26e36ea1fb9473ab44d7ab986.png)"
+  },
+  "marker/Constellations/OwlTelescope": {
+    "hint": "![猫头鹰星座原图](images/ed19b5a217a4aa562ee817ca81d612ebd74384e6297db98cbc56d13111dfad88.png)",
+    "walkthrough": "![猫头鹰星座点亮顺序](images/ff59eed5292b363ad3003ed6f8250520c5f70dbf4621adf4530d69070cd9cee4.png)",
+    "hintEn": "![Owl constellation original view](images/ed19b5a217a4aa562ee817ca81d612ebd74384e6297db98cbc56d13111dfad88.png)",
+    "walkthroughEn": "![Owl constellation lighting order](images/ff59eed5292b363ad3003ed6f8250520c5f70dbf4621adf4530d69070cd9cee4.png)"
   }
 };
