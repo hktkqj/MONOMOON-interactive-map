@@ -5,7 +5,7 @@ function createEndingGuide({markers, markerName, paths, locateListMarker, closeL
   const text = (zh, en) => english ? en : zh;
   const byKey = new Map(markers.map(marker => [marker.noteKey, marker]));
   const point = (key, title) => ({key, title});
-  const altar = (id, number) => ({key:'custom/' + id, prefix:text('大祭坛 #', 'Great altar #') + number});
+  const altar = (id, number) => ({key:'custom/' + id, prefix:text('探寻者祭坛 #', 'Seeker altar #') + number});
   const page = (number, title) => ({number, title:t(title)});
   const path = (id, fallback) => ({path:'path/' + id, fallback});
   const orbs = markers.filter(marker => marker.k === 'orb').sort((a,b) => a.id - b.id);
@@ -54,18 +54,18 @@ function createEndingGuide({markers, markerName, paths, locateListMarker, closeL
       ]
     },
     {
-      summary:text('集齐全部 ' + orbs.length + ' 颗宝珠后，探求者装置会自动激活。接着完成三处探求者谜题，激活三座大祭坛。达成此结局还需集齐八个奖杯。',
-        'Collect all ' + orbs.length + ' orbs to activate the Seeker automatically. Then solve the three Seeker puzzles to activate the great altars. This ending also requires all eight trophies.'),
+      summary:text('集齐全部 ' + orbs.length + ' 颗宝珠后，探求者装置会自动激活。接着完成三处探求者谜题，激活三座探寻者祭坛。达成此结局还需集齐八个奖杯。',
+        'Collect all ' + orbs.length + ' orbs to activate the Seeker automatically. Then solve the three Seeker puzzles to activate the Seeker altars. This ending also requires all eight trophies.'),
       goals:[
         {name:text('收集宝珠', 'Collect orbs'), topic:text('宝珠','Orbs'), icon:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M7 12q0-4 4-5', dial:true, items:orbs.map(orb => point(orb.noteKey))},
-        {name:text('激活大祭坛', 'Great altars'), topic:text('大祭坛','Great altars'), icon:'M2 21h20M5 18h14M7 15h10M9 15V9h6v6M4 15V6m16 9V6M12 2l2 2-2 2-2-2z', items:[
+        {name:text('激活探寻者祭坛', 'Seeker altars'), topic:text('探寻者祭坛','Seeker altars'), icon:'M2 21h20M5 18h14M7 15h10M9 15V9h6v6M4 15V6m16 9V6M12 2l2 2-2 2-2-2z', items:[
           altar('8920258ee5af413b8e009a26e757f3de', 1),
           path('68b015074e164cc3a7f12c6748c28305', 'Seeker route #1'),
           altar('78cceea5871c46428fe361a8e1d68b2c', 2),
           path('b1255d6f6c48415bab0d0cb0ce021c3c', 'Seeker route #2'),
           altar('a15fc76312be416f92cb4c44de33bfd6', 3)
         ]},
-        {name:text('收集八个奖杯','Collect eight trophies'), items:[
+        {name:text('收集八个奖杯','Collect eight trophies'), topic:text('奖杯','Trophies'), icon:'M7 3h10v6a5 5 0 0 1-10 0z M7 5H3v2a5 5 0 0 0 5 5m9-7h4v2a5 5 0 0 1-5 5M12 14v4m-3 0h6l2 3H7z', items:[
           ...trophies.map(marker => point(marker.noteKey)),
           page(30, '遗物'), page(29, '终章谜语'),
           path('cc92091134ea415c802d130ce70b9ec2')
@@ -212,6 +212,7 @@ function createEndingGuide({markers, markerName, paths, locateListMarker, closeL
       question.textContent = text('你在寻找什么？','What are you looking for?');
       for (const target of topics) {
         const button = make('button', target.topic);
+        button.setAttribute('aria-label', target.topic);
         const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
         svg.setAttribute('viewBox','0 0 24 24');
         svg.setAttribute('aria-hidden','true');
