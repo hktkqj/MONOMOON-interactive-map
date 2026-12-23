@@ -1,20 +1,32 @@
-// The starting rooms stay visible, but still belong to the Glade for names and guides.
-// Use original room coordinates, independent of the compact map layout.
-const roomMaskAreas = {...LAYOUT.labels};
-for (let x = 11; x <= 13; x++) {
-  for (let y = 13; y <= 14; y++) delete roomMaskAreas[x + ',' + y];
+// Only group rooms in the main world. Original room coordinates are independent of
+// compact map placement and some area names occur on both sides of the boundary.
+const roomMaskAreas = {};
+for (const [key, name] of Object.entries(LAYOUT.labels)) {
+  const [x, y] = key.split(',').map(Number);
+  if (x < 0 || x > 29 || y < 0 || y > 19) continue;
+  if (x >= 11 && x <= 13 && y >= 13 && y <= 14) continue;
+  roomMaskAreas[key] = name;
+}
+// These two quill rooms can be masked individually, never as part of an area.
+function canMaskRoom(key) {
+  return Object.hasOwn(roomMaskAreas, key) || key === '10,37' || key === '16,30';
+}
+// An independent room keeps its geographic label but has its own visibility key.
+for (const room of window.MONOMOON_GUIDES['map/independentRooms'] || []) {
+  const key = room.join(',');
+  if (canMaskRoom(key)) roomMaskAreas[key] = 'room:' + key;
 }
 
 // Area names are stable layout keys. Only translate them for display.
 function createAreaMasks({overview, worldToScreen, redraw, locate, onChange}) {
   const $ = id => document.getElementById(id);
-  const {t, english} = Locale;
+  const {t} = Locale;
   const {roomsW, roomsH, roomPx:[rw, rh], roomCells} = LAYOUT;
   const areas = new Map();
   const grid = Array.from({length:roomsH}, () => []);
   for (const [key, [x, y]] of Object.entries(roomCells)) grid[y][x] = roomMaskAreas[key];
 
-  // Keep disjoint rooms under one confirmation and trace only exterior edges.
+  // Group disjoint rooms that share a visibility key and trace exterior edges.
   for (let y = 0; y < roomsH; y++) {
     for (let x = 0; x < roomsW; x++) {
       const name = grid[y][x];
@@ -51,12 +63,16 @@ function createAreaMasks({overview, worldToScreen, redraw, locate, onChange}) {
     if (Array.isArray(saved)) for (const name of saved) if (areas.has(name)) revealed.add(name);
   } catch {} // Local files and private browsing may have no storage.
   const masked = name => areas.has(name) && !revealed.has(name);
-  const dialog = $('areaDialog'), picker = $('areaPicker');
+  const independent = name => name?.startsWith('room:');
+  const regions = [...areas.keys()].filter(name => !independent(name));
+  const picker = $('areaPicker');
+  let pending = null;
   function updatePicker() {
-    const count = revealed.size + '/' + areas.size;
+    const hidden = regions.filter(masked);
+    const count = (regions.length - hidden.length) + '/' + regions.length;
     picker.replaceChildren(new Option(t('查看区域') + ' · ' + count, ''));
-    for (const name of areas.keys()) if (masked(name)) picker.add(new Option(t(name), name));
-    picker.disabled = revealed.size === areas.size;
+    for (const name of hidden) picker.add(new Option(t(name), name));
+    picker.disabled = !hidden.length;
     $('maskAll').disabled = !revealed.size;
   }
   function changed(reset = false) {
@@ -65,26 +81,44 @@ function createAreaMasks({overview, worldToScreen, redraw, locate, onChange}) {
     onChange(reset);
     redraw();
   }
-  function reveal(name, proceed, cancel) {
-    if (!masked(name)) return proceed?.();
-    $('areaTitle').textContent = english ? 'Reveal ' + t(name) + '?' : '查看「' + name + '」？';
-    dialog.oncancel = cancel || null;
-    $('areaCancel').onclick = () => { dialog.close(); cancel?.(); };
-    $('areaConfirm').onclick = () => {
-      dialog.close();
+  function show(name) {
+    if (masked(name)) {
       revealed.add(name);
       changed();
-      proceed?.();
-    };
-    dialog.showModal();
+    }
   }
-  $('maskAll').onclick = () => { revealed.clear(); changed(true); };
+  function locateMask(name) {
+    locate(areas.get(name).runs.flatMap(({x, y, end}) =>
+      [{x:x*rw, y:y*rh}, {x:end*rw, y:(y+1)*rh}]));
+  }
+  // Only a map tap may reveal an independent room. Other entry points zoom
+  // to its outline and defer opening the requested marker until that tap.
+  function navigate(name, proceed) {
+    pending = null;
+    if (masked(name) && independent(name)) {
+      locateMask(name);
+      pending = {name, proceed};
+      return;
+    }
+    show(name);
+    proceed();
+  }
+  function tap(name) {
+    const action = pending?.name === name ? pending.proceed : null;
+    pending = null;
+    show(name);
+    action?.();
+  }
+  function caption(name) {
+    if (!independent(name)) return t(name);
+    return t('房间') + ' (' + name.slice(5).replace(',', ', ') + ')';
+  }
+  $('maskAll').onclick = () => { pending = null; revealed.clear(); changed(true); };
   picker.onchange = () => {
     const name = picker.value;
     picker.selectedIndex = 0;
     if (!name) return;
-    reveal(name, () => locate(areas.get(name).runs.flatMap(({x, y, end}) =>
-      [{x:x*rw, y:y*rh}, {x:end*rw, y:(y+1)*rh}])));
+    navigate(name, () => locateMask(name));
   };
   updatePicker();
 
@@ -120,7 +154,8 @@ function createAreaMasks({overview, worldToScreen, redraw, locate, onChange}) {
     for (const [name, {runs, edges}] of areas) {
       if (!masked(name)) continue;
       let best = 0, badge, inView = false;
-      const text = t(name), width = Math.ceil(ctx.measureText(text).width) + 32;
+      const text = independent(name) ? t('点击此房间查看') : t(name);
+      const width = Math.ceil(ctx.measureText(text).width) + 32;
       for (const {x, y, end, top:rowStart, bottom:rowEnd} of runs) {
         const a = worldToScreen(x*rw, y*rh), b = worldToScreen(end*rw, (y+1)*rh);
         const left = Math.max(0, a.sx), right = Math.min(innerWidth, b.sx);
@@ -163,7 +198,7 @@ function createAreaMasks({overview, worldToScreen, redraw, locate, onChange}) {
         ctx.fillStyle = '#71baa55c';
         for (const {x,y,end} of runs) ctx.fillRect(x*rw, y*rh, (end-x)*rw, rh);
       }
-      ctx.strokeStyle = name === hovered ? '#ade5cf' : '#acbfcb80';
+      ctx.strokeStyle = name === hovered ? '#ade5cf' : independent(name) ? '#f0ce84' : '#acbfcb80';
       ctx.lineWidth = (name === hovered ? 2 : 1) / scale;
       ctx.stroke(edges);
     }
@@ -183,5 +218,9 @@ function createAreaMasks({overview, worldToScreen, redraw, locate, onChange}) {
     ctx.restore();
     return visible.length ? pathClip : null;
   }
-  return {masked, reveal, draw, get remaining() { return areas.size - revealed.size; }};
+  return {
+    masked, navigate, tap, caption, independent, draw,
+    cancelPending() { pending = null; },
+    get remaining() { return areas.size - revealed.size; }
+  };
 }

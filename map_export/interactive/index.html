@@ -65,8 +65,17 @@
   #radius:focus-visible { outline:2px solid #84ddc9; outline-offset:3px }
   #baseLayer { min-width:122px }
   #areaPicker { flex:1; min-width:0 }
-  #areaDialog { width:min(400px,calc(100vw - 24px)) }
-  #areaConfirm { background:#9edcc4; color:#132920; font-weight:600 }
+  #hud header { display:flex; align-items:center; justify-content:space-between; gap:8px }
+  #hud header h2 { margin:0 }
+  #editRoomMasks { min-height:26px; padding:3px 8px; color:#f1dfba }
+  #roomMaskBar { bottom:14px; right:14px; z-index:7; max-width:calc(100vw - 58px); background:#19211e; font-size:13px }
+  #roomMaskBar button { margin-left:8px }
+  #map.choosing-rooms:not(.panning) { cursor:crosshair }
+  #map.choosing-rooms ~ :is(#notePins,#helpDock,#left) { visibility:hidden }
+  @media (max-width:760px) { #map.choosing-rooms ~ #status { bottom:78px } }
+  #roomMaskDialog { width:min(460px,calc(100vw - 24px)) }
+  #roomMaskDialog textarea { margin:10px 0; font-family:Consolas,monospace }
+  #saveRoomMasks { background:#9edcc4; color:#132920; font-weight:600 }
   #status { bottom:14px; left:14px; max-width:calc(100% - 58px); font-size:12px; font-family:Consolas,monospace; pointer-events:none; }
   @media (min-width:641px) {
     #left:has(#sidebarToggle[aria-expanded="true"]) ~ #status { left:342px; max-width:calc(100% - 434px) }
@@ -272,7 +281,7 @@
 </div>
 <div id="sidebarControls" hidden>
 <section id="hud" class="dock-section" aria-labelledby="mapViewTitle">
-  <h2 id="mapViewTitle">地图视图</h2>
+  <header><h2 id="mapViewTitle">地图视图</h2></header>
   <div class="row">
     <select id="areaPicker" aria-label="选择要查看的区域"></select>
     <button id="maskAll" disabled>重新遮盖全部</button>
@@ -314,7 +323,7 @@
   <button id="helpToggle" type="button" aria-label="操作帮助" aria-controls="help" aria-expanded="false">?</button>
   <section id="help" class="panel" aria-labelledby="helpTitle" hidden>
     <h2 id="helpTitle">操作帮助</h2>
-    <p>点击模糊区域，确认后显示该区域。可在「地图视图」重新遮盖全部区域。</p>
+    <p>点击模糊区域即可查看。金框房间需单独点击。可在「地图视图」重新遮盖全部区域。</p>
     <p>滚轮缩放 · 拖拽平移 · 双击放大</p>
     <p>开启月亮后光圈跟随鼠标；点击可钉住，再点月亮取消</p>
     <ul class="help-keys">
@@ -361,14 +370,6 @@
   <div class="guide-actions">
     <button id="endingCancel" autofocus>继续探索</button>
     <button id="endingConfirm">确认查看剧透</button>
-  </div>
-</dialog>
-<dialog id="areaDialog" class="guide-dialog" aria-labelledby="areaTitle" aria-describedby="areaInfo">
-  <h2 id="areaTitle"></h2>
-  <p id="areaInfo">该区域的所有房间和标记将清晰显示，可能包含剧透。当前标签页会记住你的选择。</p>
-  <div class="guide-actions">
-    <button id="areaCancel" autofocus>取消</button>
-    <button id="areaConfirm">确认查看</button>
   </div>
 </dialog>
 <dialog id="noteDialog" class="guide-dialog" aria-labelledby="noteTitle">
@@ -985,13 +986,13 @@
     if (parts & POINTER) {
       const {inside, sx, sy} = state.mouse;
       const pointing = inside && !flightTarget && !pinch && !(drag && moved);
-      const area = pointing ? maskedAt(sx, sy) : null;
+      const area = pointing && !roomEditor?.picking ? maskedAt(sx, sy) : null;
       if (area !== hoveredArea) {
         hoveredArea = area;
         canvas.classList.toggle('masked', !!area);
         parts |= FEATURES;
       }
-      const next = pointing && !area && !paths.editing ? hitTest(sx, sy) : null;
+      const next = pointing && !area && !paths.editing && !roomEditor?.picking ? hitTest(sx, sy) : null;
       if (paths.editing) parts |= FEATURES;
       if (next !== hover) { hover = next; parts |= FEATURES; }
       showTip(hover, sx, sy);
@@ -1011,18 +1012,21 @@
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, features.width, features.height);
       drawOverlays();
-      drawRoutes();
-      const pathClip = areas.draw(ctx, view.scale, dpr, hoveredArea);
-      drawMarkers();
-      paths.draw(ctx, state.mouse.inside && !drag && !pinch ? state.mouse : null, pathClip);
+      if (roomEditor?.picking) roomEditor.draw(ctx);
+      else {
+        drawRoutes();
+        const pathClip = areas.draw(ctx, view.scale, dpr, hoveredArea);
+        drawMarkers();
+        paths.draw(ctx, state.mouse.inside && !drag && !pinch ? state.mouse : null, pathClip);
+      }
       positionBubble();
     }
     if (parts & POINTER) updateStatus();
   }
   function updateStatus() {
-    let info = areas.remaining ? Locale.t('点击模糊区域查看') : '';
+    let info = areas.remaining && !roomEditor?.picking ? Locale.t('点击模糊区域查看') : '';
     if (state.mouse.inside) {
-      if (hoveredArea) info = Locale.t(hoveredArea) + ' · ' + Locale.t('点击查看区域');
+      if (hoveredArea) info = areas.caption(hoveredArea) + ' · ' + Locale.t(areas.independent(hoveredArea) ? '点击此房间查看' : '点击查看区域');
       else if (hover) info = catOf(hover.layer).name + '：' + markerName(hover) + ' · ' + Locale.t('房间') + ' (' + hover.room[0] + ', ' + hover.room[1] + ')';
       else {
         const w = screenToWorld(state.mouse.sx, state.mouse.sy);
@@ -1051,6 +1055,7 @@
     return VW > 640 && !$('sidebarControls').hidden ? $('left').getBoundingClientRect().right + 12 : 0;
   }
   function fit() {
+    areas.cancelPending();
     stopFlight();
     fitted = true;
     const inset = sidebarInset();
@@ -1133,9 +1138,12 @@
     let tappedMarker = false;
     if (pointers.has(e.pointerId) && drag && !moved && !wasMultitouch && e.button === 0) {
       const area = maskedAt(e.clientX, e.clientY);
-      if (area) {
+      if (roomEditor?.picking) {
         tappedMarker = true;
-        areas.reveal(area);
+        roomEditor.toggle(mapVertex(e.clientX, e.clientY)?.room);
+      } else if (area) {
+        tappedMarker = true;
+        areas.tap(area);
       } else if (paths.editing) {
         tappedMarker = true;
         paths.addVertex(mapVertex(e.clientX, e.clientY));
@@ -1143,6 +1151,7 @@
         tappedMarker = true;
         choosePoint(e.clientX, e.clientY);
       } else {
+        areas.cancelPending();
         const marker = hitTest(e.clientX, e.clientY);
         tappedMarker = !!marker;
         openMarker(marker);
@@ -1191,10 +1200,12 @@
       openMarker(null);
       canvas.classList.toggle('drawing', enabled);
       $('endingToggle').disabled = $('addPoint').disabled = $('pointEdit').disabled = enabled;
+      if ($('editRoomMasks')) $('editRoomMasks').disabled = enabled;
       if (enabled && VW <= 640) setSidebarOpen(false);
     }
   });
   function locatePoints(points) {
+    areas.cancelPending();
     stopFlight();
     openMarker(null);
     if (VW <= 640) setSidebarOpen(false);
@@ -1208,12 +1219,28 @@
     requestDraw();
   }
   let pickingPoint = false, pendingPoint = null, publishingPoint = false;
+  let roomEditor;
   Guide.canAuthor.then(available => {
     $('addPoint').hidden = !available;
     $('pointEdit').hidden = !available || activeMarker?.k !== 'custom';
+    if (available) roomEditor = GuideAuthor.roomEditor({
+      worldToScreen, redraw:requestDraw,
+      setPicking(enabled) {
+        if (enabled) {
+          stopFlight();
+          areas.cancelPending();
+          closeLayerMenu();
+          openMarker(null);
+        }
+        canvas.classList.toggle('choosing-rooms', enabled);
+        $('left').inert = enabled;
+        requestDraw();
+      }
+    });
   });
   function setPicking(enabled) {
     pickingPoint = enabled;
+    if ($('editRoomMasks')) $('editRoomMasks').disabled = enabled;
     $('endingToggle').disabled = enabled;
     $('paths').inert = enabled;
     canvas.style.cursor = enabled ? 'crosshair' : '';
@@ -1383,7 +1410,7 @@
   const markerSearch = $('markerSearch');
   markerSearch.placeholder = Locale.t('搜索标记名称或房间坐标');
   function locateListMarker(marker, options) {
-    areas.reveal(marker.maskArea, () => {
+    areas.navigate(marker.maskArea, () => {
       setLayer(marker.layer, true);
       updateLayerCount();
       if (VW <= 640) setSidebarOpen(false);
@@ -1523,7 +1550,8 @@
   updateLayerCount();
   $('markerNames').addEventListener('change', e => { state.markerNames = e.target.checked; requestDraw(FEATURES); });
   addEventListener('keydown', e => {
-    if ($('areaDialog').open || $('pointDialog').open || $('pathDialog').open || $('pathDeleteDialog').open || $('noteDialog').open || $('endingDialog').open) return;
+    if (roomEditor?.open || $('pointDialog').open || $('pathDialog').open || $('pathDeleteDialog').open || $('noteDialog').open || $('endingDialog').open) return;
+    if (roomEditor?.picking && e.key === 'Escape') { e.preventDefault(); roomEditor.finish(); return; }
     if (pickingPoint && e.key === 'Escape') { e.preventDefault(); cancelPicking(); return; }
     if (Guide.open) return;
     if (paths.editing && e.key === 'Escape') { e.preventDefault(); paths.cancel(); return; }
@@ -1534,6 +1562,7 @@
     if (paths.editing && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
       e.preventDefault(); paths.undo(); return;
     }
+    if (e.key === 'Escape') areas.cancelPending();
     if (e.key.startsWith('Arrow') || e.key === 'Escape') stopFlight();
     if (e.key.startsWith('Arrow')) fitted = false;
     switch (e.key) {
@@ -1558,7 +1587,7 @@
     }
   }
   function locateLinkedPage() {
-    $('areaDialog').close();
+    areas.cancelPending();
     if ($('noteDialog').open && !paths.editing) $('noteDialog').close();
     stopFlight();
     if (activeMarker || selectedPage) openMarker(null, false);
@@ -1566,7 +1595,7 @@
     const key = params.get('marker') || (params.has('point') ? 'custom/' + params.get('point') : null);
     const linked = markers.find(item => item.noteKey === Guide.resolveMarkerKey(key));
     if (linked) {
-      if (areas.masked(linked.maskArea)) return areas.reveal(linked.maskArea, locateLinkedPage, clearLinkedTarget);
+      if (areas.masked(linked.maskArea)) return areas.navigate(linked.maskArea, locateLinkedPage);
       setLayer(linked.layer, true);
       updateLayerCount();
       const saved = history.state?.mapView;
@@ -1584,7 +1613,7 @@
     }
     const number = Number(params.get('page'));
     const marker = markers.find(item => item.k === 'page' && item.id === number);
-    if (marker && areas.masked(marker.maskArea)) return areas.reveal(marker.maskArea, locateLinkedPage, clearLinkedTarget);
+    if (marker && areas.masked(marker.maskArea)) return areas.navigate(marker.maskArea, locateLinkedPage);
     selectBookMarker(marker || null);
     if (!marker) return;
     setLayer('page', true); updateLayerCount();

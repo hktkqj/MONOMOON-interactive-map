@@ -23,6 +23,26 @@ TOKEN = secrets.token_urlsafe(32)
 LOCK = threading.Lock()
 
 
+def valid_room_masks(value, rooms):
+    if value is None:
+        return True
+    if not isinstance(value, list) or not 0 < len(value) <= len(rooms):
+        return False
+    seen = set()
+    for room in value:
+        if not isinstance(room, list) or len(room) != 2 or not all(type(n) is int for n in room):
+            return False
+        x, y = room
+        if not (0 <= x <= 29 and 0 <= y <= 19) and (x, y) not in {(10, 37), (16, 30)}:
+            return False
+        if 11 <= x <= 13 and 13 <= y <= 14:
+            return False
+        if (x, y) not in rooms or (x, y) in seen:
+            return False
+        seen.add((x, y))
+    return True
+
+
 def valid_path(value, rooms, room_size):
     if not isinstance(value, dict) or not {"name", "color", "lines"} <= value.keys() <= {"name", "nameEn", "color", "lines"}:
         return False
@@ -121,7 +141,7 @@ class AuthorHandler(SimpleHTTPRequestHandler):
             return self.reply(403, {"error": "仅本机作者页面可以发布"})
         try:
             length = int(self.headers.get("Content-Length", "0"))
-            if self.path not in ("/api/image", "/api/publish", "/api/point", "/api/path"):
+            if self.path not in ("/api/image", "/api/publish", "/api/point", "/api/path", "/api/room-masks"):
                 return self.reply(404, {"error": "未知操作"})
             if not 0 < length <= (8_000_000 if self.path == "/api/image" else 1_000_000):
                 return self.reply(413, {"error": "内容过大，请缩小图片或缩短正文"})
@@ -144,7 +164,10 @@ class AuthorHandler(SimpleHTTPRequestHandler):
                 if self.path == "/api/point":
                     if not re.fullmatch(r"point/[0-9a-f]{32}", key):
                         return self.reply(400, {"error": "点位格式无效"})
-                if self.path == "/api/path":
+                if self.path == "/api/room-masks":
+                    if key != "map/independentRooms" or not valid_room_masks(value, self.server.rooms):
+                        return self.reply(400, {"error": "独立遮罩坐标无效，请检查房间位置。"})
+                elif self.path == "/api/path":
                     if (not re.fullmatch(r"path/[0-9a-f]{32}", key)
                             or (value is None and request["base"] is None)
                             or (value is not None and not valid_path(value, self.server.rooms, self.server.room_size))):
