@@ -1,5 +1,5 @@
 // Each vertex stores [room X, room Y, pixel X, pixel Y, optional bilingual comment].
-function createGuidePaths({worldToScreen, routePoint, drawArrow, redraw, setEditing, locate}) {
+function createGuidePaths({worldToScreen, routePoint, drawArrow, redraw, setEditing, locate, masked}) {
   const $ = id => document.getElementById(id);
   const {t, english} = Locale;
   const published = new Map(Object.entries(window.MONOMOON_GUIDES).filter(([key]) => key.startsWith('path/')));
@@ -10,6 +10,9 @@ function createGuidePaths({worldToScreen, routePoint, drawArrow, redraw, setEdit
 
   function world([rx, ry, x, y]) {
     return routePoint({room:[rx, ry], off:[x, y]});
+  }
+  function hiddenVertex([rx, ry]) {
+    return masked(roomMaskAreas[rx + ',' + ry]);
   }
   function focusPath(path) {
     const points = path.lines.flat().map(world).filter(Boolean);
@@ -25,6 +28,7 @@ function createGuidePaths({worldToScreen, routePoint, drawArrow, redraw, setEdit
         number++;
         const note = vertex[4];
         if (!draft && !note) return;
+        if (hiddenVertex(vertex)) return;
         const point = world(vertex);
         if (!point) return;
         const position = english ? 'Line ' + (segment + 1) + ' · Node ' + number
@@ -33,6 +37,7 @@ function createGuidePaths({worldToScreen, routePoint, drawArrow, redraw, setEdit
         const title = draft ? position : pathName + ' · ' + position;
         const button = document.createElement('button');
         button.textContent = number;
+        button.hidden = true;
         button.classList.toggle('filled', !!note);
         button.style.setProperty('--pin', draft ? $('pathColor').value : path.color);
         button.title = title;
@@ -171,7 +176,7 @@ function createGuidePaths({worldToScreen, routePoint, drawArrow, redraw, setEdit
     redraw();
   }
 
-  function draw(ctx, mouse) {
+  function draw(ctx, mouse, pathClip) {
     if (!draft && !visible.size) return;
     const above = [];
     for (const {point, button} of pins) {
@@ -187,25 +192,35 @@ function createGuidePaths({worldToScreen, routePoint, drawArrow, redraw, setEdit
         (below ? 'translate(-50%,7px)' : 'translate(-50%,-100%) translateY(-7px)');
     }
     ctx.save();
+    if (pathClip) ctx.clip(pathClip, 'evenodd');
     ctx.lineCap = ctx.lineJoin = 'round';
     function paint(lines, color, editing) {
       for (const line of lines) {
-        const points = line.map(world).map(p => p && worldToScreen(p.x, p.y));
-        if (!points.length || points.some(p => !p)) continue;
+        // Break at masked vertices so a line across empty space cannot give away a destination.
+        const points = line.map(vertex => {
+          const p = !hiddenVertex(vertex) && world(vertex);
+          return p && worldToScreen(p.x, p.y);
+        });
+        if (!points.length) continue;
         ctx.beginPath();
-        for (const p of points) ctx.lineTo(p.sx, p.sy);
+        points.forEach((p, i) => {
+          if (!p) return;
+          if (points[i-1]) ctx.lineTo(p.sx, p.sy);
+          else ctx.moveTo(p.sx, p.sy);
+        });
         ctx.lineWidth = 5; ctx.strokeStyle = '#10141cf0'; ctx.stroke();
         ctx.lineWidth = 2.5; ctx.strokeStyle = color; ctx.stroke();
         ctx.strokeStyle = '#10141c'; ctx.lineWidth = 1.5;
         const last = points.at(-1);
         ctx.fillStyle = color;
         for (const p of editing ? points : [points[0]]) {
-          if (p === last && points.length > 1) continue;
+          if (!p || (p === last && points.length > 1)) continue;
           ctx.beginPath(); ctx.arc(p.sx, p.sy, 4, 0, Math.PI * 2);
           ctx.fill(); ctx.stroke();
         }
         for (let i = 1; i < points.length; i++) {
           const a = points[i - 1], b = points[i];
+          if (!a || !b) continue;
           const dx = b.sx - a.sx, dy = b.sy - a.sy;
           const length = Math.hypot(dx, dy);
           if (!length) continue;
@@ -214,7 +229,7 @@ function createGuidePaths({worldToScreen, routePoint, drawArrow, redraw, setEdit
           const t = b === last ? 1 : 0.5 + 4 * scale / length;
           drawArrow({sx:a.sx + t * dx, sy:a.sy + t * dy}, Math.atan2(dy, dx), scale);
         }
-        if (editing && !commenting && mouse && line === lines.at(-1)) {
+        if (editing && !commenting && mouse && last && line === lines.at(-1)) {
           ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = color;
           ctx.beginPath(); ctx.moveTo(last.sx, last.sy); ctx.lineTo(mouse.sx, mouse.sy); ctx.stroke();
           ctx.restore();
@@ -345,5 +360,5 @@ function createGuidePaths({worldToScreen, routePoint, drawArrow, redraw, setEdit
   $('pathDelete').onclick = () => confirmDelete(draft.key, draft.base);
   $('pathDeleteCancel').onclick = () => $('pathDeleteDialog').close();
   $('pathDeleteDialog').oncancel = event => { if (saving) event.preventDefault(); };
-  return {draw, addVertex, undo, cancel, showPath, getPath:key => published.get(key), get editing() { return !!draft; }};
+  return {draw, buildPins, addVertex, undo, cancel, showPath, getPath:key => published.get(key), get editing() { return !!draft; }};
 }

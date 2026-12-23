@@ -105,7 +105,7 @@
         image.alt = s.slice(2,split);
         image.loading = 'lazy';
         const url = s.slice(split+2,-1);
-        image.src = url.startsWith('images/') ? '../guides/' + url : url;
+        image.src = url.startsWith('images/') ? '../guides/' + (window.MONOMOON_IMAGES?.[url] || url) : url;
         container.append(image);
       } else container.append(s);
       offset = match.index + s.length;

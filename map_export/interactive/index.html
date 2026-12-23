@@ -14,6 +14,7 @@
   #light { position:fixed; top:0; left:0; }
   #map.panning { cursor:grabbing; }
   #map.moonfollow { cursor:none; }
+  #map.masked:not(.panning) { cursor:pointer; }
   .panel { position:fixed; background:rgba(14,14,20,.84); border:1px solid rgba(255,230,160,.22); border-radius:10px; padding:10px 14px; backdrop-filter:blur(6px); user-select:none; box-shadow:0 4px 18px rgba(0,0,0,.45); }
   .row { display:flex; align-items:center; gap:10px; margin:6px 0; font-size:13px; flex-wrap:wrap; }
   .switch { position:relative; display:inline-block; width:38px; height:22px; flex:none; }
@@ -63,6 +64,9 @@
   #radius::-moz-range-thumb { width:15px; height:15px; border:2px solid #e6e2cf; border-radius:50%; background:linear-gradient(145deg,#f4e4ae,#a9d6bb); box-shadow:0 2px 5px #0009; }
   #radius:focus-visible { outline:2px solid #84ddc9; outline-offset:3px }
   #baseLayer { min-width:122px }
+  #areaPicker { flex:1; min-width:0 }
+  #areaDialog { width:min(400px,calc(100vw - 24px)) }
+  #areaConfirm { background:#9edcc4; color:#132920; font-weight:600 }
   #status { bottom:14px; left:14px; max-width:calc(100% - 58px); font-size:12px; font-family:Consolas,monospace; pointer-events:none; }
   @media (min-width:641px) {
     #left:has(#sidebarToggle[aria-expanded="true"]) ~ #status { left:342px; max-width:calc(100% - 434px) }
@@ -269,6 +273,10 @@
 <div id="sidebarControls" hidden>
 <section id="hud" class="dock-section" aria-labelledby="mapViewTitle">
   <h2 id="mapViewTitle">地图视图</h2>
+  <div class="row">
+    <select id="areaPicker" aria-label="选择要查看的区域"></select>
+    <button id="maskAll" disabled>重新遮盖全部</button>
+  </div>
   <div class="moon-controls">
     <label for="moonToggle"><span class="switch"><input type="checkbox" id="moonToggle"><span class="knob"></span></span><span>🌙 月亮照明</span></label>
     <label for="radius">半径</label>
@@ -306,6 +314,7 @@
   <button id="helpToggle" type="button" aria-label="操作帮助" aria-controls="help" aria-expanded="false">?</button>
   <section id="help" class="panel" aria-labelledby="helpTitle" hidden>
     <h2 id="helpTitle">操作帮助</h2>
+    <p>点击模糊区域，确认后显示该区域。可在「地图视图」重新遮盖全部区域。</p>
     <p>滚轮缩放 · 拖拽平移 · 双击放大</p>
     <p>开启月亮后光圈跟随鼠标；点击可钉住，再点月亮取消</p>
     <ul class="help-keys">
@@ -352,6 +361,14 @@
   <div class="guide-actions">
     <button id="endingCancel" autofocus>继续探索</button>
     <button id="endingConfirm">确认查看剧透</button>
+  </div>
+</dialog>
+<dialog id="areaDialog" class="guide-dialog" aria-labelledby="areaTitle" aria-describedby="areaInfo">
+  <h2 id="areaTitle"></h2>
+  <p id="areaInfo">该区域的所有房间和标记将清晰显示，可能包含剧透。当前标签页会记住你的选择。</p>
+  <div class="guide-actions">
+    <button id="areaCancel" autofocus>取消</button>
+    <button id="areaConfirm">确认查看</button>
   </div>
 </dialog>
 <dialog id="noteDialog" class="guide-dialog" aria-labelledby="noteTitle">
@@ -426,6 +443,7 @@
 <script src="../guides/author.js"></script>
 <script src="../guides/guide.js"></script>
 <script src="paths.js"></script>
+<script src="areas.js"></script>
 <script src="endings.js"></script>
 <script>
 (() => {
@@ -472,7 +490,8 @@
         if (baseTiles.has(img)) requestDraw(BASE);
         if (lightTiles.has(img)) requestDraw(LIGHT);
       };
-      img.src = 'tiles/' + path + '.png';
+      const src = 'tiles/' + path + '.png';
+      img.src = window.MONOMOON_IMAGES?.[src] || src;
     } else cache.delete(path);
     cache.set(path, img);
     needed.add(img);
@@ -586,10 +605,15 @@
   const roomsByCell = new Map();
   for (const [roomKey, [cx, cy, clusterIndex]] of Object.entries(L.roomCells)) {
     const [rx, ry] = roomKey.split(',').map(Number);
-    roomsByCell.set(cx + ',' + cy, { rx, ry, label: L.labels[roomKey], cluster: L.clusters[clusterIndex] });
+    roomsByCell.set(cx + ',' + cy, { rx, ry, label:L.labels[roomKey], maskArea:roomMaskAreas[roomKey], cluster:L.clusters[clusterIndex] });
   }
   function roomAt(wx, wy) {
     return roomsByCell.get(Math.floor(wx / RW) + ',' + Math.floor(wy / RH));
+  }
+  function maskedAt(sx, sy) {
+    const w = screenToWorld(sx, sy);
+    const name = roomAt(w.x, w.y)?.maskArea;
+    return areas.masked(name) ? name : null;
   }
 
   function drawOverlays() {
@@ -614,10 +638,20 @@
       const text = ctx.measureText(fullLabel).width <= available ? fullLabel : name;
       const tw = ctx.measureText(text).width;
       if (tw > available || h < 24) continue;
+      // Avoid drawing fragments of a cluster title beneath an unrevealed area.
+      if (areas.remaining && clusterTitleCovered(c, tw + 10)) continue;
       const tx = p.sx + 6, ty = p.sy + 6;
       ctx.fillStyle = 'rgba(0,0,0,0.65)'; ctx.fillRect(tx - 4, ty - 4, tw + 8, 20);
       ctx.fillStyle = '#ffe6a0'; ctx.fillText(text, tx, ty + 11);
     }
+  }
+  function clusterTitleCovered(c, width) {
+    for (let x = 0; x * RW * view.scale < width; x++) {
+      for (let y = 0; y * RH * view.scale < 22; y++) {
+        if (areas.masked(roomsByCell.get((c.px+x) + ',' + (c.py+y))?.maskArea)) return true;
+      }
+    }
+    return false;
   }
 
   // ------------------------------------------------------------------ marker layers (markers.js: room index + in-room pixel offset from the running game)
@@ -636,6 +670,8 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalAlpha = 0.45;
     for (const route of routes) {
+      if (areas.masked(roomAt(route.start.x, route.start.y)?.maskArea) ||
+          areas.masked(roomAt(route.end.x, route.end.y)?.maskArea)) continue;
       const start = worldToScreen(route.start.x, route.start.y);
       const end = worldToScreen(route.end.x, route.end.y);
       if (Math.max(start.sx,end.sx) < -10 || Math.min(start.sx,end.sx) > VW+10 ||
@@ -678,7 +714,7 @@
     const cell = L.roomCells[it.room.join(',')];
     if (!cell) continue;
     const originX = cell[0] * RW, originY = cell[1] * RH;
-    const marker = { ...it, layer: it.k === 'orb' ? orbIcons[it.sub] : it.k,
+    const marker = { ...it, maskArea:roomMaskAreas[it.room.join(',')], layer: it.k === 'orb' ? orbIcons[it.sub] : it.k,
       x: originX + it.off[0] * L.scaleZ1, y: originY + it.off[1] * L.scaleZ1 };
     markers.push(marker);
     if (it.k === 'breakable') {
@@ -762,6 +798,7 @@
     }
   }
   let hover = null;
+  let hoveredArea = null;
   let selectedPage = null;
   let activeMarker = null;
   document.addEventListener('click', event => {
@@ -843,6 +880,7 @@
       ctx.lineWidth = 1 / view.scale;
       ctx.strokeStyle = '#ffbc74';
       for (const [marker, path] of footprints) {
+        if (areas.masked(marker.maskArea)) continue;
         ctx.fillStyle = marker === hover ? 'rgba(255,181,85,.62)' : 'rgba(255,147,51,.30)';
         ctx.fill(path); ctx.stroke(path);
       }
@@ -853,12 +891,14 @@
     const wantLabels = state.markerNames && view.scale >= 0.6;
     const labelBoxes = [];
     ctx.imageSmoothingEnabled = false;
-    for (const m of enabledMarkers) if (m !== hover) drawMarker(m, R, wantLabels, labelBoxes, false);
+    for (const m of enabledMarkers) if (m !== hover && !areas.masked(m.maskArea)) drawMarker(m, R, wantLabels, labelBoxes, false);
     if (hover && catOn[hover.layer]) drawMarker(hover, R, true, labelBoxes, true);
   }
   function hitTest(sx, sy) {
+    if (maskedAt(sx, sy)) return null;
     let best = null, bd = (markerRadius() + 4) ** 2;
     for (const m of enabledMarkers) {
+      if (areas.masked(m.maskArea)) continue;
       const dx = (m.x - view.x) * view.scale + VW / 2 - sx;
       if (dx * dx >= bd) continue;
       const dy = (m.y - view.y) * view.scale + VH / 2 - sy, dd = dx * dx + dy * dy;
@@ -867,7 +907,7 @@
     if (!best && catOn.breakable && view.scale >= 0.6) {
       const world = screenToWorld(sx, sy);
       for (const [marker, path] of footprints) {
-        if (footprintHit.isPointInPath(path, world.x, world.y)) return marker;
+        if (!areas.masked(marker.maskArea) && footprintHit.isPointInPath(path, world.x, world.y)) return marker;
       }
     }
     return best;
@@ -944,7 +984,14 @@
   function draw(parts) {
     if (parts & POINTER) {
       const {inside, sx, sy} = state.mouse;
-      const next = inside && !paths.editing && !flightTarget && !pinch && !(drag && moved) ? hitTest(sx, sy) : null;
+      const pointing = inside && !flightTarget && !pinch && !(drag && moved);
+      const area = pointing ? maskedAt(sx, sy) : null;
+      if (area !== hoveredArea) {
+        hoveredArea = area;
+        canvas.classList.toggle('masked', !!area);
+        parts |= FEATURES;
+      }
+      const next = pointing && !area && !paths.editing ? hitTest(sx, sy) : null;
       if (paths.editing) parts |= FEATURES;
       if (next !== hover) { hover = next; parts |= FEATURES; }
       showTip(hover, sx, sy);
@@ -965,16 +1012,18 @@
       ctx.clearRect(0, 0, features.width, features.height);
       drawOverlays();
       drawRoutes();
+      const pathClip = areas.draw(ctx, view.scale, dpr, hoveredArea);
       drawMarkers();
-      paths.draw(ctx, state.mouse.inside && !drag && !pinch ? state.mouse : null);
+      paths.draw(ctx, state.mouse.inside && !drag && !pinch ? state.mouse : null, pathClip);
       positionBubble();
     }
     if (parts & POINTER) updateStatus();
   }
   function updateStatus() {
-    let info = '';
+    let info = areas.remaining ? Locale.t('点击模糊区域查看') : '';
     if (state.mouse.inside) {
-      if (hover) info = catOf(hover.layer).name + '：' + markerName(hover) + ' · ' + Locale.t('房间') + ' (' + hover.room[0] + ', ' + hover.room[1] + ')';
+      if (hoveredArea) info = Locale.t(hoveredArea) + ' · ' + Locale.t('点击查看区域');
+      else if (hover) info = catOf(hover.layer).name + '：' + markerName(hover) + ' · ' + Locale.t('房间') + ' (' + hover.room[0] + ', ' + hover.room[1] + ')';
       else {
         const w = screenToWorld(state.mouse.sx, state.mouse.sy);
         const room = roomAt(w.x, w.y);
@@ -1083,7 +1132,11 @@
   canvas.addEventListener('pointerup', e => {
     let tappedMarker = false;
     if (pointers.has(e.pointerId) && drag && !moved && !wasMultitouch && e.button === 0) {
-      if (paths.editing) {
+      const area = maskedAt(e.clientX, e.clientY);
+      if (area) {
+        tappedMarker = true;
+        areas.reveal(area);
+      } else if (paths.editing) {
         tappedMarker = true;
         paths.addVertex(mapVertex(e.clientX, e.clientY));
       } else if (pickingPoint) {
@@ -1118,29 +1171,42 @@
 
   // ------------------------------------------------------------------ controls
   const $ = id => document.getElementById(id);
+  const areas = createAreaMasks({
+    overview:overviews.get('natural/z0'), worldToScreen, locate:locatePoints,
+    redraw:() => requestDraw(FEATURES | POINTER),
+    onChange(reset) {
+      if (reset) {
+        stopFlight();
+        openMarker(null, false);
+        clearLinkedTarget();
+      }
+      paths.buildPins();
+    }
+  });
   const paths = createGuidePaths({
     worldToScreen, routePoint, drawArrow, redraw: () => requestDraw(FEATURES | POINTER),
+    masked:areas.masked, locate:locatePoints,
     setEditing(enabled) {
       stopFlight();
       openMarker(null);
       canvas.classList.toggle('drawing', enabled);
       $('endingToggle').disabled = $('addPoint').disabled = $('pointEdit').disabled = enabled;
       if (enabled && VW <= 640) setSidebarOpen(false);
-    },
-    locate(points) {
-      stopFlight();
-      openMarker(null);
-      if (VW <= 640) setSidebarOpen(false);
-      const inset = sidebarInset();
-      const xs = points.map(p => p.x), ys = points.map(p => p.y);
-      const x1 = Math.min(...xs), x2 = Math.max(...xs), y1 = Math.min(...ys), y2 = Math.max(...ys);
-      fitted = false;
-      view.scale = Math.min(2, (VW - inset) * .8 / Math.max(1, x2 - x1), VH * .7 / Math.max(1, y2 - y1));
-      view.x = (x1 + x2) / 2 - inset / (2 * view.scale);
-      view.y = (y1 + y2) / 2;
-      requestDraw();
     }
   });
+  function locatePoints(points) {
+    stopFlight();
+    openMarker(null);
+    if (VW <= 640) setSidebarOpen(false);
+    const inset = sidebarInset();
+    const xs = points.map(p => p.x), ys = points.map(p => p.y);
+    const x1 = Math.min(...xs), x2 = Math.max(...xs), y1 = Math.min(...ys), y2 = Math.max(...ys);
+    fitted = false;
+    view.scale = Math.min(2, (VW - inset) * .8 / Math.max(1, x2 - x1), VH * .7 / Math.max(1, y2 - y1));
+    view.x = (x1 + x2) / 2 - inset / (2 * view.scale);
+    view.y = (y1 + y2) / 2;
+    requestDraw();
+  }
   let pickingPoint = false, pendingPoint = null, publishingPoint = false;
   Guide.canAuthor.then(available => {
     $('addPoint').hidden = !available;
@@ -1317,10 +1383,12 @@
   const markerSearch = $('markerSearch');
   markerSearch.placeholder = Locale.t('搜索标记名称或房间坐标');
   function locateListMarker(marker, options) {
-    setLayer(marker.layer, true);
-    updateLayerCount();
-    if (VW <= 640) setSidebarOpen(false);
-    flyToMarker(marker, options);
+    areas.reveal(marker.maskArea, () => {
+      setLayer(marker.layer, true);
+      updateLayerCount();
+      if (VW <= 640) setSidebarOpen(false);
+      flyToMarker(marker, options);
+    });
   }
   createEndingGuide({markers, markerName, paths, locateListMarker, closeLayerMenu});
   function filterMarkers() {
@@ -1455,7 +1523,7 @@
   updateLayerCount();
   $('markerNames').addEventListener('change', e => { state.markerNames = e.target.checked; requestDraw(FEATURES); });
   addEventListener('keydown', e => {
-    if ($('pointDialog').open || $('pathDialog').open || $('pathDeleteDialog').open || $('noteDialog').open || $('endingDialog').open) return;
+    if ($('areaDialog').open || $('pointDialog').open || $('pathDialog').open || $('pathDeleteDialog').open || $('noteDialog').open || $('endingDialog').open) return;
     if (pickingPoint && e.key === 'Escape') { e.preventDefault(); cancelPicking(); return; }
     if (Guide.open) return;
     if (paths.editing && e.key === 'Escape') { e.preventDefault(); paths.cancel(); return; }
@@ -1483,14 +1551,22 @@
 
   resize();
   fit();
+  function clearLinkedTarget() {
+    const params = new URLSearchParams(location.hash.slice(1));
+    if (['marker','point','page'].some(key => params.has(key))) {
+      history.replaceState(null, '', location.href.split('#')[0]);
+    }
+  }
   function locateLinkedPage() {
+    $('areaDialog').close();
     if ($('noteDialog').open && !paths.editing) $('noteDialog').close();
     stopFlight();
-    if (activeMarker) openMarker(null, false);
+    if (activeMarker || selectedPage) openMarker(null, false);
     const params = new URLSearchParams(location.hash.slice(1));
     const key = params.get('marker') || (params.has('point') ? 'custom/' + params.get('point') : null);
     const linked = markers.find(item => item.noteKey === Guide.resolveMarkerKey(key));
     if (linked) {
+      if (areas.masked(linked.maskArea)) return areas.reveal(linked.maskArea, locateLinkedPage, clearLinkedTarget);
       setLayer(linked.layer, true);
       updateLayerCount();
       const saved = history.state?.mapView;
@@ -1508,6 +1584,7 @@
     }
     const number = Number(params.get('page'));
     const marker = markers.find(item => item.k === 'page' && item.id === number);
+    if (marker && areas.masked(marker.maskArea)) return areas.reveal(marker.maskArea, locateLinkedPage, clearLinkedTarget);
     selectBookMarker(marker || null);
     if (!marker) return;
     setLayer('page', true); updateLayerCount();

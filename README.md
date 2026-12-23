@@ -1,6 +1,6 @@
 # MONOMOON 互动地图与书页图鉴
 
-读者可以查看地图、照亮房间、查阅书页，并在确认后查看二级攻略。作者可以在本机编辑内容，再把已发布内容导出为静态站点。使用 Python 3.9 或更高版本，在仓库根目录执行下列命令即可，无需安装第三方 Python 包。
+读者可以查看地图、照亮房间、查阅书页，并在确认后查看二级攻略。作者可以在本机编辑内容，再把已发布内容导出为静态站点。在仓库根目录使用 Python 3.9 或更高版本执行下列命令。本机编辑与原图导出只需 Python 标准库，默认的无损优化导出需要 Pillow。
 
 ## 许可与素材归属
 
@@ -30,11 +30,19 @@
 
 在作者页面的「标记图层」底部点击 **导出只读发行版（ZIP）**，可直接下载。命令行也支持导出，两种方式使用同一份资源清单。
 
+**正式发行默认使用无损优化版（lossless）。** 作者页面、命令行和 GitHub Pages 均使用无损 WebP 压缩地图瓦片和攻略插图。原始素材、书页和图标保持不变。本机首次导出前运行 `python -m pip install -U Pillow`。如果缺少 WebP 编码器，默认导出会提示安装并停止。首次导出需要几分钟，后续导出会复用 `output/site-image-cache/` 中的图片。缓存不进入发行包。
+
 | 命令 | 输出 |
 | --- | --- |
 | `python tools/export_site.py` | 生成或重建根目录下的 `dist/`，适用于托管或预览 |
 | `python tools/export_site.py --zip` | 生成或更新 `monomoon-site.zip`，解压后即可打开 `index.html` |
+| `python tools/export_site.py --zip --images lossless` | 显式指定默认的无损优化版 |
+| `python tools/export_site.py --zip --images auto` | 尝试无损优化，缺少 WebP 编码器时自动保留 PNG |
+| `python tools/export_site.py --zip --images compact` | 轻量版。总览和中等缩放瓦片用高质量 AVIF（4:4:4），原生分辨率瓦片和攻略插图保持无损。读者浏览器需支持 AVIF |
+| `python tools/export_site.py --zip --images png` | 保留原始 PNG，适合排查图片问题 |
 | `python -m http.server 8000 --bind 127.0.0.1 --directory dist` | 在 `http://127.0.0.1:8000/` 预览刚导出的版本 |
+
+以上图片模式均可去掉 `--zip` 生成 `dist/`。转换后若单张图片变大，会保留该图的 PNG。部署优化版时请将 `guides/assets.js` 与对应图片一起更新。
 
 发行目录包含地图瓦片、标记、书页图像以及已发布攻略引用的本地图片。页面通过相对路径加载这些资源，支持域名根目录和仓库子路径。将 `dist/` 专用于构建产物，编辑源文件请使用 `map_export/`。普通读者访问静态站点即可，服务器只需提供静态文件。
 
@@ -76,7 +84,7 @@ git push -u origin guide-update
 
 在 Cloudflare 的 **Workers & Pages** 中创建 **Pages** 项目。可选择以下一种方式。
 
-- **连接 Git 仓库**。选择源仓库，生产分支填 `main`，框架预设选 `None`，根目录保留仓库根目录，构建命令填 `python3 tools/export_site.py`，构建输出目录填 `dist`。保存并部署。之后推送到生产分支会触发更新。
+- **连接 Git 仓库**。选择源仓库，生产分支填 `main`，框架预设选 `None`，根目录保留仓库根目录，构建命令填 `python3 -m pip install Pillow && python3 tools/export_site.py --images lossless`，构建输出目录填 `dist`。保存并部署。之后推送到生产分支会触发更新。
 - **直接上传**。选择 Pages 的 **Direct Upload**，上传导出的 ZIP 或解压后的站点文件夹。上传根层应直接包含 `index.html`、`interactive/`、`book_pages/` 和 `guides/`。每次更新时，在同一项目新建部署并上传最新发行版。
 
 如果只使用 Cloudflare，可以在 GitHub 仓库的 Actions 中禁用 **Publish read-only map** 工作流。首次上线后，打开首页，点一个有攻略的标记，再从地图进入书页图鉴，检查链接和图片是否正常。

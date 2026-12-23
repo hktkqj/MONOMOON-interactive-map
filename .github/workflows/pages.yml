@@ -25,7 +25,14 @@ jobs:
         with:
           python-version: '3.12'
       - uses: actions/configure-pages@v5
-      - run: python tools/export_site.py
+      - run: python -m pip install Pillow==12.2.0
+      - uses: actions/cache@v4
+        with:
+          path: output/site-image-cache
+          key: map-webp-${{ runner.os }}-${{ hashFiles('tools/export_site.py', '.github/workflows/pages.yml', 'map_export/interactive/tiles/**/*.png', 'map_export/guides/images/*.png') }}
+          restore-keys: |
+            map-webp-${{ runner.os }}-
+      - run: python tools/export_site.py --images lossless
       - name: Add Google Search Console verification file
         run: cp googleaea7527b615f8e89.html dist/
       - uses: actions/upload-pages-artifact@v3
