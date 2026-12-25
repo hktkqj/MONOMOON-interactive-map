@@ -3089,5 +3089,23 @@ window.MONOMOON_GUIDES = {
       29,
       12
     ]
-  ]
+  ],
+  "marker/Areas/SkyRuinsArea/SkyShrine/CollectableTrophy": {
+    "hint": "![插图](images/d58ebf2db096afed24e5c6b966bad598edd73835e3905b2e68322e4b6224e1aa.png)\n结束点不一定是起始点。",
+    "hintEn": "![Puzzle diagram](images/d58ebf2db096afed24e5c6b966bad598edd73835e3905b2e68322e4b6224e1aa.png)\nYou don’t have to finish where you started.",
+    "walkthrough": "![插图](images/4f15fd2c6080a3a26fffd449d67f05c2bdb97a6b2f67e7ff9f03ca2c66e222ac.png)",
+    "walkthroughEn": "![Solution](images/4f15fd2c6080a3a26fffd449d67f05c2bdb97a6b2f67e7ff9f03ca2c66e222ac.png)"
+  },
+  "marker/Items/GQ/CollectableGoldenQuill4": {
+    "hint": "入口在(15，1)房间中，如何到达青蛙所在的位置？",
+    "hintEn": "The entrance is in room (15, 1). How can you get to the frog?",
+    "walkthrough": "利用青蛙会吃掉月亮的特性，将月亮嵌入主角眼中后让青蛙吃掉，即可到达房间左上角位置。",
+    "walkthroughEn": "Fit the moon into your character’s eye, then let the frog swallow the moon. It will pull you up to the top-left corner of the room."
+  },
+  "marker/Items/GQ/CollectableGoldenQuill5": {
+    "hint": "仔细观察房间里的眼睛，当眼睛看向左上角时缺口像什么？",
+    "hintEn": "Watch the eye in this room closely. When it looks up and to the left, what does the gap look like?",
+    "walkthrough": "主角看向左上角时，白色的部分可以将小型月亮嵌入。打开地图、探求者谜题时月亮会变小，此时可以嵌入背景中主角的眼中，从而获得漂浮能力。",
+    "walkthroughEn": "When your character looks up and to the left, a small moon fits into the white part of the eye. Open the map or a Seeker Puzzle to shrink the moon. Then fit it into your character’s eye in the background to gain the ability to float."
+  }
 };
