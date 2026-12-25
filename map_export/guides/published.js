@@ -898,8 +898,8 @@ window.MONOMOON_GUIDES = {
   "marker/Areas/CavernArea/CavernMelodyRuneFountain": {
     "hint": "右侧的树枝干从粗到细排列，使用月亮照亮后气泡中出现标记。",
     "hintEn": "The branches on the right are arranged from thick to thin. Light them with the moon to reveal a sequence in the bubbles.",
-    "walkthrough": "喷泉弹奏顺序：\nD | |\n| W |\nD | |\nW | |\n| | D\n| A |\n| W |\nS | |",
-    "walkthroughEn": "Play the fountain in this order:\nD | |\n| W |\nD | |\nW | |\n| | D\n| A |\n| W |\nS | |"
+    "walkthrough": "喷泉弹奏顺序：\n| | S\nW | |\n| D |\nS | |\n| W |\n| | A\nW | |",
+    "walkthroughEn": "Play the fountain in this order:\n| | S\nW | |\n| D |\nS | |\n| W |\n| | A\nW | |"
   },
   "marker/Areas/CliffsArea/CliffsMelodyRuneFountain": {
     "hint": "水豚在泡温泉时，等待一段时间会开始吹奏口哨。注意到温泉的热气从粗到细排列。",
