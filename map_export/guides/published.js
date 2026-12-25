@@ -3490,5 +3490,23 @@ window.MONOMOON_GUIDES = {
     "hintEn": "If you’ve mastered the art of floating, this quill is easy to reach.",
     "walkthrough": "从[[标记:Items%2FCollectablePages%2FCollectablePageRS]]房间，利用[[标记:custom%2F96c1cf7ee271437ab67052c47a6be56c]]到达三级平台。在最高一级平台将月亮嵌入主角眼睛激活悬浮，然后靠主角点亮空中的悬浮平台到达羽毛位置。",
     "walkthroughEn": "Start in the room with [[标记:Items%2FCollectablePages%2FCollectablePageRS]]. Use the technique shown in [[标记:custom%2F96c1cf7ee271437ab67052c47a6be56c]] to climb the three tiers of platforms. On the highest tier, fit the moon into your character’s eye to start floating. Use the light from your character to illuminate the floating platforms and make your way across to the quill."
+  },
+  "point/f6f8b30ad29b4387a5d551c57458e792": {
+    "name": "简略地图提示",
+    "nameEn": "Sketch Map Clue",
+    "room": [
+      16,
+      12
+    ],
+    "off": [
+      376,
+      167
+    ]
+  },
+  "marker/custom/f6f8b30ad29b4387a5d551c57458e792": {
+    "hint": "周边地区的简略地图，或许有些有用的信息？",
+    "hintEn": "This sketch map shows the surrounding area. What clues can you spot?",
+    "walkthrough": "从这份地图可以得知墓穴地区（和工坊地区，如果没在其他地方发现的话）的地名标记，对红火画框解密有帮助",
+    "walkthroughEn": "The map shows the symbol for the Catacombs, as well as the one for the Workshop if you haven’t already found it elsewhere. Use these symbols to solve the painting puzzle with the red flame."
   }
 };
