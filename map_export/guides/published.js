@@ -2610,7 +2610,8 @@ window.MONOMOON_GUIDES = {
     "off": [
       182,
       283
-    ]
+    ],
+    "nameEn": "Elevator maintenance entrance"
   },
   "point/3756f2f001ad45e491ec7e34c0097a91": {
     "name": "激活电梯",
@@ -2621,31 +2622,32 @@ window.MONOMOON_GUIDES = {
     "off": [
       424,
       253
-    ]
+    ],
+    "nameEn": "Activating the elevator"
   },
   "marker/custom/a7d687ded8504f129cdaa20fdc4a8bdc": {
     "hint": "参照 [[标记:custom%2F3756f2f001ad45e491ec7e34c0097a91]]。",
-    "hintEn": "",
+    "hintEn": "See [[标记:custom%2F3756f2f001ad45e491ec7e34c0097a91]].",
     "walkthrough": "",
     "walkthroughEn": ""
   },
   "marker/custom/3756f2f001ad45e491ec7e34c0097a91": {
     "hint": "该如何理解 [[书页:23]] 中的内容？",
-    "hintEn": "",
+    "hintEn": "What do the clues on [[书页:23]] mean?",
     "walkthrough": "[[书页:23]] 的解析中，说明了如何激活不同区域的电梯。\n\n在使用地图定位时，前两位和后两位分别是横坐标、纵坐标。而电梯是垂直结构，因此横坐标已经确定，只需要输入纵坐标即可定位电梯房间。\n\n游戏内使用的数字，均可以在电梯房的米形方格中绘制。\n\n需要填入四个区域的纵坐标来激活对应位置的电梯：||矿井 02、地下 07、城堡 13、高塔 16||",
-    "walkthroughEn": ""
+    "walkthroughEn": "The notes on [[书页:23]] explain how to activate the elevator in each area.\n\nOn the map, the first two digits give the horizontal coordinate and the last two give the vertical coordinate. The elevator travels straight up and down, so its horizontal coordinate stays the same. Enter just the vertical coordinate to select a room.\n\nYou can draw every digit in the game on the grid of intersecting lines in the elevator room.\n\nEnter the vertical coordinate for each of the four stops to activate it: ||Mine 02, Underground 07, Castle 13, Tower 16||"
   },
   "page/23": {
     "analysis": "在使用地图定位时，前两位和后两位分别是横坐标、纵坐标。而电梯是垂直结构，因此横坐标已经确定，只需要输入纵坐标即可定位电梯房间。\n\n游戏内使用的数字，均可以在电梯房的米形方格中绘制。\n\n需要填入四个区域的纵坐标来激活对应位置的电梯：||矿井 02、地下 07、城堡 13、高塔 16||\n\n||使用红色月亮点亮书页又会发生说明？||",
-    "analysisEn": ""
+    "analysisEn": "On the map, the first two digits give the horizontal coordinate and the last two give the vertical coordinate. The elevator only moves up and down, so its horizontal coordinate never changes. Enter just the vertical coordinate to select a room.\n\nYou can draw every digit in the game on the grid of intersecting lines in the elevator room.\n\nEnter the vertical coordinate for each of the four stops to activate it: ||Mine 02, Underground 07, Castle 13, Tower 16||\n\n||What happens if you light up this page with the red moon?||"
   },
   "page/24": {
     "analysis": "本页对应了 （17，9）房间。想办法同时激活[[标记:Mechanisms%2FChestDoorPageTriggerPlate1]]、[[标记:Mechanisms%2FChestDoorPageTriggerPlate2]]。\n||左侧压力板可以使用（14，10）房间中的箱子压住，右侧压力板需要主角从右侧房间滚动到达该平台||",
-    "analysisEn": ""
+    "analysisEn": "This page shows room (17, 9). Find a way to activate [[标记:Mechanisms%2FChestDoorPageTriggerPlate1]] and [[标记:Mechanisms%2FChestDoorPageTriggerPlate2]] at the same time.\n||Use the crate from room (14, 10) to hold down the left pressure plate. To reach the platform with the right pressure plate, roll in from the room on the right.||"
   },
   "page/26": {
     "analysis": "||做不再有梦|| 书中的地点对应了[[标记:Areas%2FCatacombsArea%2FCatacombsTombsPuzzle%2FAltar%2FAltarBed]]，你需要在这里睡一觉。\n||使用[[标记:custom%2F28c23a35061b447a9de56a8d054f1dec]]，或者干脆挂机一段时间||",
-    "analysisEn": ""
+    "analysisEn": "||Dream no more.|| The place shown on this page is [[标记:Areas%2FCatacombsArea%2FCatacombsTombsPuzzle%2FAltar%2FAltarBed]]. You need to fall asleep there.\n||Use [[标记:custom%2F28c23a35061b447a9de56a8d054f1dec]] or simply leave your character idle for a while.||"
   },
   "marker/Areas/CatacombsArea/CatacombsTombsPuzzle/Altar/AltarBed": {
     "hint": "不管怎么样睡着就好。",
@@ -2672,15 +2674,15 @@ window.MONOMOON_GUIDES = {
   },
   "page/27": {
     "analysis": "此处对应了 [[标记:custom%2F0883d570514a419cbaa24056697c2b61]] 的装置。你需要将手上的地图标记，放到对应的位置上。根据书页内容，从下到上、从左到右编号依次为1、2、3.....，共有18个方格。\n参照 [[书页:3]]、[[书页:7]]、[[书页:11]]、[[书页:16]]、[[书页:29]] 中带有相同边框的数字图案，将地图标记放到 ||3、5、9、12、14|| 的位置上。",
-    "analysisEn": ""
+    "analysisEn": "This page shows the device at [[标记:custom%2F0883d570514a419cbaa24056697c2b61]]. Place your map markers on the matching squares. Number the 18 squares starting at 1, working from bottom to top and from left to right as shown on the page.\nLook for numbers with matching borders on [[书页:3]], [[书页:7]], [[书页:11]], [[书页:16]] and [[书页:29]]. Place your map markers on squares ||3, 5, 9, 12 and 14||."
   },
   "page/29": {
     "analysis": "分别指示了四个喷泉谜题、四个祭坛谜题、四个书页宝箱的进度。\n||完成谜题后，前往[[标记:Areas%2FSkyRuinsArea%2FSkyShrine%2FCollectableTrophy]]处，绘制皇冠完成一个结局。||",
-    "analysisEn": ""
+    "analysisEn": "This page tracks your progress on the four fountain puzzles, the four altar puzzles and the four book chests.\n||Once you’ve solved them all, go to [[标记:Areas%2FSkyRuinsArea%2FSkyShrine%2FCollectableTrophy]] and draw a crown to unlock one of the endings.||"
   },
   "page/30": {
     "analysis": "指示了七个奖杯的情况。||皇冠需要完成先前的四个书页宝箱后解锁||",
-    "analysisEn": ""
+    "analysisEn": "This page shows which of the seven trophies you’ve collected. ||To unlock the crown, open all four book chests shown on the earlier pages.||"
   },
   "path/ca71547243df4ec499eae4aa7a1bcc36": {
     "name": "土层破坏路线 #1",
@@ -2897,13 +2899,13 @@ window.MONOMOON_GUIDES = {
   },
   "marker/Items/Collectables/CollectableOrb13": {
     "hint": "从矿车的房间可以看到城镇高塔的升降板开关，该如何利用这一机制将自己带到高处？",
-    "hintEn": "",
+    "hintEn": "From the minecart room, you can see the lift switch in the town tower. How could you use it to reach higher ground?",
     "walkthrough": "参照光球路线。",
-    "walkthroughEn": ""
+    "walkthroughEn": "Follow the Orb Route."
   },
   "path/22b9bb02bc674f3696f5959347836c67": {
     "name": "光球路线",
-    "nameEn": "",
+    "nameEn": "Orb Route",
     "color": "#a33900",
     "lines": [
       [
@@ -2914,7 +2916,7 @@ window.MONOMOON_GUIDES = {
           99,
           {
             "text": "在此处激活 #11 位置的升降板后，立刻传送至[[标记:Checkpoints%2FCheckpointEngineerTower]]",
-            "textEn": ""
+            "textEn": "Activate the lift at #11 from here, then immediately teleport to [[标记:Checkpoints%2FCheckpointEngineerTower]]."
           }
         ],
         [
@@ -2954,7 +2956,7 @@ window.MONOMOON_GUIDES = {
           293,
           {
             "text": "通过门离开房间，到达城镇高塔第二层。",
-            "textEn": ""
+            "textEn": "Go through the door to reach the second floor of the town tower."
           }
         ],
         [
@@ -2970,7 +2972,7 @@ window.MONOMOON_GUIDES = {
           269,
           {
             "text": "如果操作够快，此时升降板应该刚好到达平台附近。",
-            "textEn": ""
+            "textEn": "If you were quick enough, the lift should be just about level with the platform."
           }
         ],
         [
@@ -2986,7 +2988,7 @@ window.MONOMOON_GUIDES = {
           10,
           {
             "text": "向上跳跃，可以激活光球附近的升降板开关。",
-            "textEn": ""
+            "textEn": "Jump up to activate the lift switch near the orb."
           }
         ],
         [
@@ -2996,7 +2998,7 @@ window.MONOMOON_GUIDES = {
           284,
           {
             "text": "乘坐升降板上升到达光球。",
-            "textEn": ""
+            "textEn": "Ride the lift up to the orb."
           }
         ],
         [
@@ -3129,13 +3131,14 @@ window.MONOMOON_GUIDES = {
     "off": [
       46,
       195
-    ]
+    ],
+    "nameEn": "Rolling start #10"
   },
   "marker/Mechanisms/TorchPillars/PillarCastle": {
     "hint": "为了到达此处，需要先破坏附近的[[标记:Areas%2FCastleArea%2FCastleInside%2FCastleTiles%2FBreakableCastleTiles%40159%2C-157]]。城堡中什么地方可以开始滚动？",
-    "hintEn": "",
+    "hintEn": "To get here, you’ll need to break [[标记:Areas%2FCastleArea%2FCastleInside%2FCastleTiles%2FBreakableCastleTiles%40159%2C-157]] nearby. Where in the castle can you start rolling?",
     "walkthrough": "从[[标记:custom%2F3f3aecc1dd8447729859aaa6420c7851]]开始，首先将主角利用[[标记:custom%2F28c23a35061b447a9de56a8d054f1dec]]进行眩晕，并站在左侧的升降板上。随后降到王座房间将月亮固定在房间中，使悬浮石失效。保持主角眩晕状态走上平台开始滚动，直到破坏[[标记:Areas%2FCastleArea%2FCastleInside%2FCastleTiles%2FBreakableCastleTiles%40159%2C-157]]。",
-    "walkthroughEn": ""
+    "walkthroughEn": "Start at [[标记:custom%2F3f3aecc1dd8447729859aaa6420c7851]]. Use [[标记:custom%2F28c23a35061b447a9de56a8d054f1dec]] to make your character dizzy, then stand on the lift on the left. Ride it down to the throne room and lock the moon there to deactivate the floating stones. While still dizzy, step onto the platform and roll until you break [[标记:Areas%2FCastleArea%2FCastleInside%2FCastleTiles%2FBreakableCastleTiles%40159%2C-157]]."
   },
   "point/1a9b077a2aef4d68a93a648d3d6f3773": {
     "name": "最终解密房间",
@@ -3146,17 +3149,18 @@ window.MONOMOON_GUIDES = {
     "off": [
       386,
       224
-    ]
+    ],
+    "nameEn": "Final puzzle room"
   },
   "marker/custom/1a9b077a2aef4d68a93a648d3d6f3773": {
     "hint": "为了到达此处，需要利用[[标记:Mechanisms%2FTorchPillars%2FPillarGarden]]，破坏隔壁房间的[[标记:TileMaps%2FThornTiles%40139%2C-110]]。如何能将红月带到该房间？\n||你其实很久之前就见过z的符号了：\n![插图](images/b25234a5f7e81fef05161b45c32dd5a7369ff6f2536b8dd764f148574bef5671.png)||",
-    "hintEn": "",
+    "hintEn": "Use [[标记:Mechanisms%2FTorchPillars%2FPillarGarden]] to destroy [[标记:TileMaps%2FThornTiles%40139%2C-110]] in the next room. How can you bring the red moon there?\n||You saw the Z symbol much earlier in the game:\n![Z symbol](images/b25234a5f7e81fef05161b45c32dd5a7369ff6f2536b8dd764f148574bef5671.png)||",
     "walkthrough": "完整路线参考 传火路径 #1\n为了到达[[标记:Areas%2FGladeArea%2FMoonCastleOutside%2FTopPlatformParent%2FSpireCanvasPedestal%2FPortalCanvasSky]]，你需要从房间左上角开始滚动，同时将月亮嵌入主角眼睛使用悬浮。到达隔壁房间跳台后松开滚动向前飞跃即可到达画作平台（可能需要多次尝试）",
-    "walkthroughEn": ""
+    "walkthroughEn": "See Flame Relay Route #1 for the full route.\nTo reach [[标记:Areas%2FGladeArea%2FMoonCastleOutside%2FTopPlatformParent%2FSpireCanvasPedestal%2FPortalCanvasSky]], start rolling from the upper-left corner of the room and fit the moon into your character’s eye to float. When you reach the launch platform in the next room, release the roll button and leap forward onto the painting’s platform. This may take a few tries."
   },
   "path/fcddbce9684e4aecaf572c4a25864a48": {
     "name": "传火路径 #1",
-    "nameEn": "",
+    "nameEn": "Flame Relay Route #1",
     "color": "#ffce54",
     "lines": [
       [
@@ -3167,7 +3171,7 @@ window.MONOMOON_GUIDES = {
           265,
           {
             "text": "从此处出发，请务必不要触碰沿途的检查点",
-            "textEn": ""
+            "textEn": "Start here. Avoid every checkpoint along the way."
           }
         ],
         [
@@ -3201,7 +3205,7 @@ window.MONOMOON_GUIDES = {
           229,
           {
             "text": "进入城堡内部",
-            "textEn": ""
+            "textEn": "Enter the castle."
           }
         ],
         [
@@ -3253,7 +3257,7 @@ window.MONOMOON_GUIDES = {
           247,
           {
             "text": "离开城堡",
-            "textEn": ""
+            "textEn": "Leave the castle."
           }
         ],
         [
@@ -3347,7 +3351,7 @@ window.MONOMOON_GUIDES = {
           221,
           {
             "text": "务必跳跃躲避检查点。",
-            "textEn": ""
+            "textEn": "Jump over the checkpoint."
           }
         ],
         [
@@ -3375,7 +3379,7 @@ window.MONOMOON_GUIDES = {
           46,
           {
             "text": "激活红月后，请将红月保持在当前房间内，从而自杀回到[[标记:Checkpoints%2FCheckpointCastleGardenEntrance]]后，可以将红月穿墙带到隔壁房间。",
-            "textEn": ""
+            "textEn": "Once you activate the red moon, lock it in this room. After you respawn at [[标记:Checkpoints%2FCheckpointCastleGardenEntrance]], you can pull the red moon through the wall into the next room."
           }
         ],
         [
@@ -3415,7 +3419,7 @@ window.MONOMOON_GUIDES = {
           271,
           {
             "text": "务必不要激活检查点。",
-            "textEn": ""
+            "textEn": "Do not activate this checkpoint."
           }
         ],
         [
@@ -3443,7 +3447,7 @@ window.MONOMOON_GUIDES = {
           276,
           {
             "text": "跳水自杀后返回[[标记:Checkpoints%2FCheckpointCastleGardenEntrance]]。",
-            "textEn": ""
+            "textEn": "Jump into the water to respawn at [[标记:Checkpoints%2FCheckpointCastleGardenEntrance]]."
           }
         ],
         [
@@ -3459,7 +3463,7 @@ window.MONOMOON_GUIDES = {
           258,
           {
             "text": "在此处将隔壁房间的红月带回，破坏[[标记:TileMaps%2FThornTiles%40139%2C-110]]。",
-            "textEn": ""
+            "textEn": "Pull the red moon back from the next room and use it to destroy [[标记:TileMaps%2FThornTiles%40139%2C-110]]."
           }
         ],
         [
@@ -3473,8 +3477,14 @@ window.MONOMOON_GUIDES = {
   },
   "marker/Items/CollectableConch": {
     "hint": "捡起一个海螺。海螺可以指引你前往下一个需要前往的地点。\n||如果你想见到海螺的彩蛋，请暂时不要直接捡起||",
-    "hintEn": "",
+    "hintEn": "Pick up the conch to find out where to go next.\n||If you want to see the conch’s Easter egg, leave it here for now.||",
     "walkthrough": "当你完成所有收集后，捡起海螺。\n||养一只龙虾！\n![插图](images/cb8ce868340b9ffdda44ce01d40b076106c2205319c42cf75a5d18b452668dcd.png)||",
-    "walkthroughEn": ""
+    "walkthroughEn": "Pick up the conch once you’ve collected everything else.\n||Keep a pet lobster!\n![Pet lobster](images/cb8ce868340b9ffdda44ce01d40b076106c2205319c42cf75a5d18b452668dcd.png)||"
+  },
+  "marker/Items/GQ/CollectableGoldenQuill3": {
+    "hint": "如果你已经掌握了悬浮魔法，就可以轻松获取该羽毛。",
+    "hintEn": "If you’ve mastered the art of floating, this quill is easy to reach.",
+    "walkthrough": "从[[标记:Items%2FCollectablePages%2FCollectablePageRS]]房间，利用[[标记:custom%2F96c1cf7ee271437ab67052c47a6be56c]]到达三级平台。在最高一级平台将月亮嵌入主角眼睛激活悬浮，然后靠主角点亮空中的悬浮平台到达羽毛位置。",
+    "walkthroughEn": "Start in the room with [[标记:Items%2FCollectablePages%2FCollectablePageRS]]. Use the technique shown in [[标记:custom%2F96c1cf7ee271437ab67052c47a6be56c]] to climb the three tiers of platforms. On the highest tier, fit the moon into your character’s eye to start floating. Use the light from your character to illuminate the floating platforms and make your way across to the quill."
   }
 };
