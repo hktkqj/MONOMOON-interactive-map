@@ -87,7 +87,16 @@ function createEndingGuide({markers, markerName, paths, locateListMarker, closeL
         ]},
         {name:text('最后的知识', 'Final knowledge'), items:[
           point('Items/GQ/CollectableGoldenQuill5')
-        ]}
+        ]},
+        {name:text('金色羽毛', 'Golden quills'), topic:text('金色羽毛', 'Golden quills'),
+          icon:'M4 20c4-1 7-4 8-8 1-4 4-7 8-8-1 4-4 7-8 8-4 1-7 4-8 8z M8 16l8-8',
+          items:[
+            point('Items/GQ/CollectableGoldenQuill'),
+            point('Items/GQ/CollectableGoldenQuill2'),
+            point('Items/GQ/CollectableGoldenQuill3'),
+            point('Items/GQ/CollectableGoldenQuill4'),
+            point('Items/GQ/CollectableGoldenQuill5')
+          ]}
       ]
     }
   ];

@@ -3107,5 +3107,374 @@ window.MONOMOON_GUIDES = {
     "hintEn": "Watch the eye in this room closely. When it looks up and to the left, what does the gap look like?",
     "walkthrough": "主角看向左上角时，白色的部分可以将小型月亮嵌入。打开地图、探求者谜题时月亮会变小，此时可以嵌入背景中主角的眼中，从而获得漂浮能力。",
     "walkthroughEn": "When your character looks up and to the left, a small moon fits into the white part of the eye. Open the map or a Seeker Puzzle to shrink the moon. Then fit it into your character’s eye in the background to gain the ability to float."
+  },
+  "marker/Items/GQ/CollectableGoldenQuill": {
+    "hint": "想要到达电梯顶部，需要再次回到[[书页:23]]页进行观察。你之前是否尝试过使用红色月亮照亮书页？",
+    "hintEn": "To reach the top of the elevator, return to [[书页:23]] and take another look. Have you tried lighting the page with the red moon?",
+    "walkthrough": "![插图](images/e3d83cc2b50e098768f360443cb3340058b477351ae59be8df459adb7e719ae6.png)\n根据提示，需要到电梯控制房间 [[标记:custom%2Fa7d687ded8504f129cdaa20fdc4a8bdc]]，然后输入红色数字。之后按照数字顺序，依次按下第三、第二、第四和第一个按钮（从上到下排），此时电梯会变为红色，并向上运行到最顶层金羽毛房间。\n需要提前跳到电梯顶部，到达最高层后将月亮嵌入主角启用漂浮才能到达金羽毛平台。",
+    "walkthroughEn": "![Puzzle diagram](images/e3d83cc2b50e098768f360443cb3340058b477351ae59be8df459adb7e719ae6.png)\nThe clue points to the elevator control room [[标记:custom%2Fa7d687ded8504f129cdaa20fdc4a8bdc]], where you must enter the red numbers. Then press the third, second, fourth, and first buttons in that order, counting from top to bottom. The elevator turns red and rises to the top-floor Golden Quill room.\nJump onto the top of the elevator beforehand. Once it reaches the highest floor, fit the moon into your character to enable floating and reach the Golden Quill platform."
+  },
+  "marker/Items/GQ/CollectableGoldenQuill2": {
+    "hint": "金羽毛位于最后一幅传送画的位置。这意味着你需要再次查看[[书页:9]]。为此，你还需要到达[[标记:Mechanisms%2FTorchPillars%2FPillarCastle]]。",
+    "hintEn": "The Golden Quill is at the final portal painting. This means you need to look at [[书页:9]] again. You must first reach [[标记:Mechanisms%2FTorchPillars%2FPillarCastle]].",
+    "walkthrough": "![插图](images/9287bea60ef51ac59e862bea7ea0aa61a26561df30fc8a2a8869a1d084c431f5.png)\n到达[[标记:Mechanisms%2FTorchPillars%2FPillarCastle]]后，点燃红月检查城堡内的挂画，可以得到如下图案：\n![插图](images/6944b642f4139e50138ddd93c48d7191e434ec42b9b323f4cbfeb34c79689181.png)\n根据书页提示，需要到达(16, 18)房间进行弹奏，弹奏顺序根据书页上的画作顺序，弹奏对应的音符：\nD |  |\n|  | W\n|  D |\n|  S  |\n|  |  A\n|  |  S\nW |  |\nA |  |\n将激活第九幅画作 [[标记:Areas%2FGladeArea%2FMoonCastleOutside%2FTopPlatformParent%2FSpireCanvasPedestal%2FPortalCanvasSky]]，为了到达第九幅画作，你还需要前往[[标记:custom%2F1a9b077a2aef4d68a93a648d3d6f3773]]，具体流程请参照对应标记。",
+    "walkthroughEn": "![Puzzle diagram](images/9287bea60ef51ac59e862bea7ea0aa61a26561df30fc8a2a8869a1d084c431f5.png)\nAfter reaching [[标记:Mechanisms%2FTorchPillars%2FPillarCastle]], light the red moon and inspect the paintings inside the castle to reveal the pattern:\n![Puzzle diagram](images/6944b642f4139e50138ddd93c48d7191e434ec42b9b323f4cbfeb34c79689181.png)\nThe page says to reach room (16, 18) and play the melody. Follow the order of the paintings on the page and play these notes:\nD |  |\n|  | W\n|  D |\n|  S  |\n|  |  A\n|  |  S\nW |  |\nA |  |\nThis activates the ninth painting [[标记:Areas%2FGladeArea%2FMoonCastleOutside%2FTopPlatformParent%2FSpireCanvasPedestal%2FPortalCanvasSky]]. To reach it, you must also visit [[标记:custom%2F1a9b077a2aef4d68a93a648d3d6f3773]]. Follow that marker’s guide for the exact route."
+  },
+  "point/3f3aecc1dd8447729859aaa6420c7851": {
+    "name": "滚动起始点 #10",
+    "room": [
+      16,
+      28
+    ],
+    "off": [
+      46,
+      195
+    ]
+  },
+  "marker/Mechanisms/TorchPillars/PillarCastle": {
+    "hint": "为了到达此处，需要先破坏附近的[[标记:Areas%2FCastleArea%2FCastleInside%2FCastleTiles%2FBreakableCastleTiles%40159%2C-157]]。城堡中什么地方可以开始滚动？",
+    "hintEn": "",
+    "walkthrough": "从[[标记:custom%2F3f3aecc1dd8447729859aaa6420c7851]]开始，首先将主角利用[[标记:custom%2F28c23a35061b447a9de56a8d054f1dec]]进行眩晕，并站在左侧的升降板上。随后降到王座房间将月亮固定在房间中，使悬浮石失效。保持主角眩晕状态走上平台开始滚动，直到破坏[[标记:Areas%2FCastleArea%2FCastleInside%2FCastleTiles%2FBreakableCastleTiles%40159%2C-157]]。",
+    "walkthroughEn": ""
+  },
+  "point/1a9b077a2aef4d68a93a648d3d6f3773": {
+    "name": "最终解密房间",
+    "room": [
+      14,
+      18
+    ],
+    "off": [
+      386,
+      224
+    ]
+  },
+  "marker/custom/1a9b077a2aef4d68a93a648d3d6f3773": {
+    "hint": "为了到达此处，需要利用[[标记:Mechanisms%2FTorchPillars%2FPillarGarden]]，破坏隔壁房间的[[标记:TileMaps%2FThornTiles%40139%2C-110]]。如何能将红月带到该房间？\n||你其实很久之前就见过z的符号了：\n![插图](images/b25234a5f7e81fef05161b45c32dd5a7369ff6f2536b8dd764f148574bef5671.png)||",
+    "hintEn": "",
+    "walkthrough": "完整路线参考 传火路径 #1\n为了到达[[标记:Areas%2FGladeArea%2FMoonCastleOutside%2FTopPlatformParent%2FSpireCanvasPedestal%2FPortalCanvasSky]]，你需要从房间左上角开始滚动，同时将月亮嵌入主角眼睛使用悬浮。到达隔壁房间跳台后松开滚动向前飞跃即可到达画作平台（可能需要多次尝试）",
+    "walkthroughEn": ""
+  },
+  "path/fcddbce9684e4aecaf572c4a25864a48": {
+    "name": "传火路径 #1",
+    "nameEn": "",
+    "color": "#ffce54",
+    "lines": [
+      [
+        [
+          14,
+          17,
+          168,
+          265,
+          {
+            "text": "从此处出发，请务必不要触碰沿途的检查点",
+            "textEn": ""
+          }
+        ],
+        [
+          14,
+          17,
+          447,
+          263
+        ],
+        [
+          14,
+          16,
+          316,
+          63
+        ],
+        [
+          14,
+          16,
+          185,
+          60
+        ],
+        [
+          14,
+          16,
+          240,
+          227
+        ],
+        [
+          16,
+          16,
+          313,
+          229,
+          {
+            "text": "进入城堡内部",
+            "textEn": ""
+          }
+        ],
+        [
+          16,
+          29,
+          330,
+          150
+        ],
+        [
+          16,
+          29,
+          532,
+          149
+        ],
+        [
+          16,
+          29,
+          575,
+          296
+        ],
+        [
+          16,
+          29,
+          433,
+          303
+        ],
+        [
+          16,
+          27,
+          423,
+          229
+        ],
+        [
+          17,
+          27,
+          554,
+          229
+        ],
+        [
+          17,
+          26,
+          549,
+          242
+        ],
+        [
+          16,
+          26,
+          314,
+          247,
+          {
+            "text": "离开城堡",
+            "textEn": ""
+          }
+        ],
+        [
+          16,
+          13,
+          318,
+          196
+        ],
+        [
+          14,
+          13,
+          241,
+          176
+        ],
+        [
+          14,
+          13,
+          108,
+          90
+        ],
+        [
+          13,
+          13,
+          337,
+          78
+        ],
+        [
+          13,
+          13,
+          116,
+          272
+        ],
+        [
+          12,
+          13,
+          548,
+          272
+        ],
+        [
+          12,
+          14,
+          121,
+          234
+        ],
+        [
+          12,
+          14,
+          126,
+          40
+        ],
+        [
+          12,
+          14,
+          288,
+          35
+        ],
+        [
+          12,
+          15,
+          520,
+          165
+        ],
+        [
+          11,
+          15,
+          441,
+          170
+        ],
+        [
+          11,
+          15,
+          394,
+          107
+        ],
+        [
+          11,
+          16,
+          589,
+          281
+        ],
+        [
+          11,
+          16,
+          325,
+          31
+        ],
+        [
+          12,
+          17,
+          56,
+          221,
+          {
+            "text": "务必跳跃躲避检查点。",
+            "textEn": ""
+          }
+        ],
+        [
+          12,
+          17,
+          585,
+          289
+        ],
+        [
+          12,
+          17,
+          582,
+          53
+        ],
+        [
+          12,
+          18,
+          377,
+          204
+        ],
+        [
+          12,
+          17,
+          170,
+          46,
+          {
+            "text": "激活红月后，请将红月保持在当前房间内，从而自杀回到[[标记:Checkpoints%2FCheckpointCastleGardenEntrance]]后，可以将红月穿墙带到隔壁房间。",
+            "textEn": ""
+          }
+        ],
+        [
+          12,
+          18,
+          31,
+          298
+        ],
+        [
+          11,
+          18,
+          471,
+          289
+        ],
+        [
+          11,
+          14,
+          66,
+          97
+        ],
+        [
+          10,
+          14,
+          511,
+          100
+        ],
+        [
+          9,
+          13,
+          617,
+          272
+        ],
+        [
+          10,
+          13,
+          224,
+          271,
+          {
+            "text": "务必不要激活检查点。",
+            "textEn": ""
+          }
+        ],
+        [
+          10,
+          12,
+          106,
+          74
+        ],
+        [
+          10,
+          12,
+          411,
+          296
+        ],
+        [
+          9,
+          12,
+          523,
+          197
+        ],
+        [
+          9,
+          12,
+          439,
+          276,
+          {
+            "text": "跳水自杀后返回[[标记:Checkpoints%2FCheckpointCastleGardenEntrance]]。",
+            "textEn": ""
+          }
+        ],
+        [
+          14,
+          17,
+          136,
+          253
+        ],
+        [
+          13,
+          17,
+          289,
+          258,
+          {
+            "text": "在此处将隔壁房间的红月带回，破坏[[标记:TileMaps%2FThornTiles%40139%2C-110]]。",
+            "textEn": ""
+          }
+        ],
+        [
+          13,
+          17,
+          311,
+          6
+        ]
+      ]
+    ]
+  },
+  "marker/Items/CollectableConch": {
+    "hint": "捡起一个海螺。海螺可以指引你前往下一个需要前往的地点。\n||如果你想见到海螺的彩蛋，请暂时不要直接捡起||",
+    "hintEn": "",
+    "walkthrough": "当你完成所有收集后，捡起海螺。\n||养一只龙虾！\n![插图](images/cb8ce868340b9ffdda44ce01d40b076106c2205319c42cf75a5d18b452668dcd.png)||",
+    "walkthroughEn": ""
   }
 };
