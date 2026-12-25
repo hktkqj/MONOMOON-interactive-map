@@ -25,6 +25,10 @@ window.MONOMOON_GUIDES = {
     "analysis": "顺时针转动摇杆将依次点亮上面五个灯；逆时针则依次点亮下排五个灯。\n||将灯按照页面下半部分的效果进行点亮||",
     "analysisEn": "Turn the crank clockwise to light the five upper lamps in sequence, or counterclockwise to light the lower five.\n||Match the pattern in the lower half of the page.||"
   },
+  "page/9": {
+    "analysis": "画作在书页上的顺序，似乎和它们在城堡里的排列不同。每幅画旁的符号代表哪个地区？\n||留意刻有地名的喷泉和大门上方的符号。也可以翻看书中的星座和各地特有的生物，对照它们旁边的符号来辨认地区。\n如果找不到墓穴的符号，看看工坊（16，12）房间里的地图。上面也标出了工坊的符号。||",
+    "analysisEn": "The paintings on this page seem to be in a different order from the ones in the castle. Which region does the symbol beside each painting represent?\n||Look for symbols on fountains engraved with place names and above doorways. You can also check the symbols next to the constellations and the creatures native to each region in the book.\nIf you’re missing the symbol for the Catacombs, check the map in room (16, 12) in the Workshop. It shows the Workshop symbol too.||"
+  },
   "marker/Items/CollectablePages/CollectablePageCPM": {
     "hint": "利用该书页解决左侧的供电机关谜题。",
     "walkthrough": "参照 [[书页:6]]",
